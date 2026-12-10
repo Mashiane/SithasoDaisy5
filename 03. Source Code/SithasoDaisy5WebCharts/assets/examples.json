@@ -1,0 +1,1066 @@
+[
+  {
+    "index": 1,
+    "padded": "001",
+    "source": "frmExample001.bas",
+    "title": "Line",
+    "note": "Recreated with DataSet methodology: AddDataSet + AddValues + AddLabels.",
+    "code": "Public Sub Build001(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Line\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tDim DataSetIndex As Int = Chart.AddDataSet(\"Visitors\", 0)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.AddValues(DataSetIndex, Array(12, 19, 15, 28, 24, 35))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 2,
+    "padded": "002",
+    "source": "frmExample002.bas",
+    "title": "Area",
+    "note": "Area is a line with DrawFilledEnabled = True. It is not a separate chart type.",
+    "code": "Public Sub Build002(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Area\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.DrawFilledEnabled = True\n\tChart.FillAlpha = 65\n\tDim DataSetIndex As Int = Chart.AddDataSet(\"Signups\", 0)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.AddValues(DataSetIndex, Array(8, 12, 11, 18, 22, 27))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 3,
+    "padded": "003",
+    "source": "frmExample003.bas",
+    "title": "Column",
+    "note": "ChartType = CHART_COLUMN draws vertical bars with BarCornerRadius and BarGradient.",
+    "code": "Public Sub Build003(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Column\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.BarCornerRadius = 8\n\tChart.BarCornerStyle = Chart.BAR_CORNER_TIP\n\tChart.BarGradient = True\n\tChart.BackgroundColor = \"#FFFFFFFF\"\n\tChart.Elevation = 6\n\tChart.CornerRadius = 16\n\tDim DataSetIndex As Int = Chart.AddDataSet(\"Sales\", 0)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.AddValues(DataSetIndex, Array(18, 25, 20, 31, 39))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 4,
+    "padded": "004",
+    "source": "frmExample004.bas",
+    "title": "Bar",
+    "note": "ChartType = CHART_BAR draws horizontal bars with BarCornerRadius and BarGradient.",
+    "code": "Public Sub Build004(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Bar\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.BarCornerRadius = 8\n\tChart.BarCornerStyle = Chart.BAR_CORNER_TIP\n\tChart.BarGradient = True\n\tDim DataSetIndex As Int = Chart.AddDataSet(\"Share\", 0)\n\tChart.AddLabels(Array(\"Desktop\", \"Mobile\", \"Tablet\", \"Other\"))\n\tChart.AddValues(DataSetIndex, Array(42, 31, 18, 9))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 5,
+    "padded": "005",
+    "source": "frmExample005.bas",
+    "title": "Pie",
+    "note": "ChartType = CHART_PIE with DrawEntryLabels and DrawValues enabled.",
+    "code": "Public Sub Build005(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pie\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.DrawHoleEnabled = False\n\tChart.SliceCornerRadius = 6\n\tChart.PadAngle = 2\n\tChart.SliceGradient = True\n\tChart.ValueFontSize = 11\n\tDim DataSetIndex As Int = Chart.AddDataSet(\"Browser share\", 0)\n\tChart.AddLabels(Array(\"Chrome\", \"Safari\", \"Firefox\", \"Other\"))\n\tChart.AddValues(DataSetIndex, Array(52, 24, 14, 10))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 6,
+    "padded": "006",
+    "source": "frmExample006.bas",
+    "title": "Donut",
+    "note": "A donut is a pie with IsDonut = True, CenterText, DrawEntryLabels and DrawValues.",
+    "code": "Public Sub Build006(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Donut\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.HoleRadius = 55\n\tChart.SliceCornerRadius = 8\n\tChart.PadAngle = 3\n\tChart.SliceGradient = True\n\tChart.CenterText = \"2024\"\n\tChart.ValueFontSize = 11\n\tDim DataSetIndex As Int = Chart.AddDataSet(\"Browser share\", 0)\n\tChart.AddLabels(Array(\"Chrome\", \"Safari\", \"Firefox\", \"Other\"))\n\tChart.AddValues(DataSetIndex, Array(52, 24, 14, 10))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 7,
+    "padded": "007",
+    "source": "frmExample007.bas",
+    "title": "Scatter",
+    "note": "Scatter plots plain numbers on a numeric x axis, so no labels are needed.",
+    "code": "Public Sub Build007(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Scatter\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_SCATTER\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Sample points\", 0)\n\tChart.AddValues(DS0, Array(4, 8, 7, 12, 10, 15, 14, 18))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 8,
+    "padded": "008",
+    "source": "frmExample008.bas",
+    "title": "Bubble",
+    "note": "Bubble values are [x, y, size] triples. The third number sizes the circle.",
+    "code": "Public Sub Build008(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Bubble\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Campaigns\", 0)\n\tDim Pts As List = Array(Array(1, 3, 8), Array(2, 5, 14), Array(4, 4, 11), Array(6, 8, 20), Array(8, 6, 16))\n\tDim i As Int\n\tFor i = 0 To Pts.Size - 1\n\t\tDim Pt() As Object = Pts.Get(i)\n\t\tChart.AddDataSetBubble(DS0, Pt(0), Pt(1), Pt(2))\n\tNext\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 9,
+    "padded": "009",
+    "source": "frmExample009.bas",
+    "title": "Radar",
+    "note": "Two series, so the legend appears automatically.",
+    "code": "Public Sub Build009(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radar\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tDim DS0 As Int = Chart.AddDataSet(\"Product A\", 0)\n\tChart.AddValues(DS0, Array(80, 65, 72, 90, 68))\n\tDim DS1 As Int = Chart.AddDataSet(\"Product B\", 0)\n\tChart.AddValues(DS1, Array(62, 88, 55, 72, 86))\n\tChart.AddLabels(Array(\"Speed\", \"Quality\", \"Price\", \"Support\", \"Range\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 10,
+    "padded": "010",
+    "source": "frmExample010.bas",
+    "title": "Candlestick",
+    "note": "ChartType = CHART_CANDLE. Each point is an OHLC list [high, low, open, close].",
+    "code": "Public Sub Build010(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Candlestick\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.CandleIncreasingColor = \"#FF2E7D32\"\n\tChart.CandleDecreasingColor = \"#FFC62828\"\n\tChart.CandleShadowWidth = 2\n\tDim DS0 As Int = Chart.AddDataSet(\"Stock\", 0)\n\tDim Cs As List = Array(Array(125, 95, 100, 120), Array(135, 110, 122, 115), Array(118, 90, 114, 95), Array(130, 92, 96, 128), Array(140, 120, 125, 138))\n\tDim i As Int\n\tFor i = 0 To Cs.Size - 1\n\t\tDim C() As Object = Cs.Get(i)\n\t\tChart.AddDataSetCandle(DS0, C(0), C(1), C(2), C(3))\n\tNext\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 11,
+    "padded": "011",
+    "source": "frmExample011.bas",
+    "title": "Combo",
+    "note": "Combo mixes shapes. BarWidth sets bar width ratio; line and bar combine seamlessly.",
+    "code": "Public Sub Build011(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Combo\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.BarWidth = 0.65\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Revenue\", 0)\n\tChart.AddValues(DS0, Array(12, 18, 14, 25, 29))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Trend\", 0)\n\tChart.AddValues(DS1, Array(10, 13, 17, 19, 24))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 12,
+    "padded": "012",
+    "source": "frmExample012.bas",
+    "title": "Nightingale rose",
+    "note": "Nightingale Rose: equal sector angles, radius by value, 28% donut hole, slice corner radius = 8, pad angle = 4.",
+    "code": "Public Sub Build012(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightingale rose\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_POLAR_AREA\n\tChart.HoleRadius = 28\n\tChart.SliceCornerRadius = 8\n\tChart.PadAngle = 4\n\tChart.SliceGradient = True\n\tChart.CenterText = \"ROSE\"\n\tChart.CenterSubtext = \"Petals\"\n\tChart.ValueFontSize = 11\n\tChart.DrawWebEnabled = False\n\tChart.BadgeText = \"ROSE\"\n\tChart.BadgeBackgroundColor = \"#FFE91E63\"\n\tChart.BadgeTextColor = \"#FFFFFFFF\"\n\tChart.LegendDrawInside = True\n\tDim DS0 As Int = Chart.AddDataSet(\"Visits\", 0)\n\tChart.AddValues(DS0, Array(42, 38, 33, 29, 25, 21, 17, 13))\n\tChart.AddLabels(Array(\"Direct\", \"Email\", \"Affiliate\", \"Video\", \"Search\", \"Social\", \"Display\", \"Brand\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 13,
+    "padded": "013",
+    "source": "frmExample013.bas",
+    "title": "Polar area",
+    "note": "Polar coordinate chart: concentric web rings, radial spokes, rounded petal slices (corner radius = 8, pad angle = 3).",
+    "code": "Public Sub Build013(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Polar area\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_POLAR_AREA\n\tChart.HoleRadius = 20\n\tChart.SliceCornerRadius = 8\n\tChart.PadAngle = 3\n\tChart.SliceGradient = True\n\tChart.WebLineWidth = 1.2\n\tChart.WebColor = \"#3C009688\"\n\tChart.ValueFontSize = 11\n\tChart.BadgeText = \"POLAR\"\n\tChart.BadgeBackgroundColor = \"#FF009688\"\n\tChart.BadgeTextColor = \"#FFFFFFFF\"\n\tChart.LegendDrawInside = True\n\tDim DS0 As Int = Chart.AddDataSet(\"Metrics\", 0)\n\tChart.AddValues(DS0, Array(85, 68, 92, 54, 76, 62))\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 14,
+    "padded": "014",
+    "source": "frmExample014.bas",
+    "title": "Half donut gauge",
+    "note": "Half Doughnut Gauge: IsDonut = True, MaxAngle = 180, RotationAngle = 180, HoleRadius = 65%.",
+    "code": "Public Sub Build014(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Half donut gauge\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.HoleRadius = 65\n\tChart.MaxAngle = 180\n\tChart.RotationAngle = 180\n\tChart.CenterText = \"85%\"\n\tChart.CenterSubtext = \"SCORE\"\n\tChart.SliceCornerRadius = 8\n\tChart.PadAngle = 3\n\tChart.SliceGradient = True\n\tChart.DrawValues = False\n\tChart.ValueFontSize = 11\n\tChart.BadgeText = \"GAUGE\"\n\tChart.BadgeBackgroundColor = \"#FF2196F3\"\n\tChart.BadgeTextColor = \"#FFFFFFFF\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Health\", 0)\n\tChart.AddValues(DS0, Array(15, 25, 40, 20))\n\tChart.SetDataSetColors(DS0, Array(\"#FFEF4444\", \"#FFF59E0B\", \"#FF10B981\", \"#FF3B82F6\"))\n\tChart.AddLabels(Array(\"Critical\", \"Warning\", \"Normal\", \"Optimal\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 15,
+    "padded": "015",
+    "source": "frmExample015.bas",
+    "title": "Grouped columns",
+    "note": "Multi-series columns group side-by-side automatically when Stacked = False.",
+    "code": "Public Sub Build015(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Grouped columns\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"2024\", 0)\n\tChart.AddValues(DS0, Array(14, 22, 18, 29))\n\tDim DS1 As Int = Chart.AddDataSet(\"2025\", 0)\n\tChart.AddValues(DS1, Array(19, 26, 24, 35))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 16,
+    "padded": "016",
+    "source": "frmExample016.bas",
+    "title": "Stacked columns",
+    "note": "A bar value that is itself a List becomes a stack when Stacked = True.",
+    "code": "Public Sub Build016(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Stacked columns\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Product\", \"Services\")\n\tChart.BarCornerRadius = 6\n\tDim DS0 As Int = Chart.AddDataSet(\"North\", 0)\n\tChart.AddDataSetStack(DS0, Array(10, 6))\n\tChart.AddDataSetStack(DS0, Array(12, 8))\n\tChart.AddDataSetStack(DS0, Array(14, 7))\n\tChart.AddDataSetStack(DS0, Array(16, 10))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 17,
+    "padded": "017",
+    "source": "frmExample017.bas",
+    "title": "Stacked bars",
+    "note": "Horizontal stacked bars: ChartType = CHART_BAR with Stacked = True, StackLabels, and per-stack values.",
+    "code": "Public Sub Build017(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Stacked bars\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Direct\", \"Organic\", \"Social\")\n\tChart.BarCornerRadius = 6\n\tChart.BarWidth = 0.55\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tDim DS0 As Int = Chart.AddDataSet(\"Traffic\", 0)\n\tChart.AddDataSetStack(DS0, Array(35, 25, 15))\n\tChart.AddDataSetStack(DS0, Array(28, 32, 20))\n\tChart.AddDataSetStack(DS0, Array(40, 22, 18))\n\tChart.AddDataSetStack(DS0, Array(30, 26, 24))\n\tChart.AddLabels(Array(\"Desktop\", \"Mobile\", \"Tablet\", \"Console\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 18,
+    "padded": "018",
+    "source": "frmExample018.bas",
+    "title": "Value alignment",
+    "note": "Same stacked bars, but ValueAlign = VALUE_ALIGN_LEFT parks each value at the segment start. CENTER is the default; VALUE_ALIGN_RIGHT mirrors it.",
+    "code": "Public Sub Build018(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Value alignment\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Direct\", \"Organic\", \"Social\")\n\tChart.BarCornerRadius = 6\n\tChart.BarWidth = 0.55\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.ValueAlign = Chart.VALUE_ALIGN_LEFT\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tDim DS0 As Int = Chart.AddDataSet(\"Traffic\", 0)\n\tChart.AddDataSetStack(DS0, Array(35, 25, 15))\n\tChart.AddDataSetStack(DS0, Array(28, 32, 20))\n\tChart.AddDataSetStack(DS0, Array(40, 22, 18))\n\tChart.AddDataSetStack(DS0, Array(30, 26, 24))\n\tChart.AddLabels(Array(\"Desktop\", \"Mobile\", \"Tablet\", \"Console\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 19,
+    "padded": "019",
+    "source": "frmExample019.bas",
+    "title": "Pill stacked columns",
+    "note": "Stacked columns with PillShape = True, floating capsule sections, and stack gap.",
+    "code": "Public Sub Build019(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pill stacked columns\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.Animate = True\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Solar\", \"Wind\", \"Hydro\")\n\tChart.PillShape = True\n\tChart.StackGap = 4\n\tChart.BarWidth = 0.55\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tDim DS0 As Int = Chart.AddDataSet(\"Energy\", 0)\n\tChart.AddDataSetStack(DS0, Array(30, 20, 15))\n\tChart.AddDataSetStack(DS0, Array(25, 35, 18))\n\tChart.AddDataSetStack(DS0, Array(22, 28, 25))\n\tChart.AddDataSetStack(DS0, Array(38, 24, 20))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 20,
+    "padded": "020",
+    "source": "frmExample020.bas",
+    "title": "Pill stacked bars",
+    "note": "Horizontal stacked bars with PillShape = True and capsule sections separated by StackGap.",
+    "code": "Public Sub Build020(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pill stacked bars\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Desktop\", \"Mobile\", \"Tablet\")\n\tChart.PillShape = True\n\tChart.StackGap = 4\n\tChart.BarWidth = 0.55\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tDim DS0 As Int = Chart.AddDataSet(\"Channels\", 0)\n\tChart.AddDataSetStack(DS0, Array(42, 28, 18))\n\tChart.AddDataSetStack(DS0, Array(35, 30, 22))\n\tChart.AddDataSetStack(DS0, Array(48, 25, 15))\n\tChart.AddDataSetStack(DS0, Array(32, 38, 20))\n\tChart.AddLabels(Array(\"Desktop\", \"Mobile\", \"Tablet\", \"Console\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 21,
+    "padded": "021",
+    "source": "frmExample021.bas",
+    "title": "Pill columns",
+    "note": "Regular single columns rendered as full rounded pill capsules via PillShape = True.",
+    "code": "Public Sub Build021(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pill columns\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.PillShape = True\n\tChart.BarWidth = 0.5\n\tChart.ValueFontSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Conversion\", 0)\n\tChart.AddValues(DS0, Array(45, 68, 52, 85, 73, 90))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 22,
+    "padded": "022",
+    "source": "frmExample022.bas",
+    "title": "Multiple series",
+    "note": "Two series on one chart. Colors come from Palette in order.",
+    "code": "Public Sub Build022(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Multiple series\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"2024\", 0)\n\tChart.AddValues(DS0, Array(12, 18, 16, 25))\n\tDim DS1 As Int = Chart.AddDataSet(\"2025\", 0)\n\tChart.AddValues(DS1, Array(16, 22, 20, 31))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 23,
+    "padded": "023",
+    "source": "frmExample023.bas",
+    "title": "Scatter coordinates",
+    "note": "A value of [x, y] places the point at a real coordinate.",
+    "code": "Public Sub Build023(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Scatter coordinates\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_SCATTER\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Cities\", 0)\n\tDim Pts As List = Array(Array(2, 18), Array(3, 25), Array(5, 22), Array(7, 39), Array(9, 34))\n\tDim i As Int\n\tFor i = 0 To Pts.Size - 1\n\t\tDim Pt() As Object = Pts.Get(i)\n\t\tChart.AddDataSetEntry(DS0, Pt(0), Pt(1))\n\tNext\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 24,
+    "padded": "024",
+    "source": "frmExample024.bas",
+    "title": "Series colors",
+    "note": "A series Map may carry its own color key, which wins over Palette.",
+    "code": "Public Sub Build024(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Series colors\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"2024\", \"#FF6750A4\")\n\tChart.AddValues(DS0, Array(10, 18, 14, 25))\n\tDim DS1 As Int = Chart.AddDataSet(\"2025\", \"#FF008577\")\n\tChart.AddValues(DS1, Array(13, 16, 22, 29))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 25,
+    "padded": "025",
+    "source": "frmExample025.bas",
+    "title": "Data values",
+    "note": "DrawValues = True prints the number beside each point.",
+    "code": "Public Sub Build025(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Data values\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", 0)\n\tChart.AddValues(DS0, Array(14, 26, 19, 32))\n\tChart.AddLabels(Array(\"A\", \"B\", \"C\", \"D\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 26,
+    "padded": "026",
+    "source": "frmExample026.bas",
+    "title": "Currency prefix",
+    "note": "AxisPrefix and ThousandSeparator change how every number is written.",
+    "code": "Public Sub Build026(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Currency prefix\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AxisPrefix = \"$\"\n\tChart.ThousandSeparator = True\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", 0)\n\tChart.AddValues(DS0, Array(1200, 1850, 1540, 2300))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 27,
+    "padded": "027",
+    "source": "frmExample027.bas",
+    "title": "Axis limits",
+    "note": "AxisMinimum and AxisMaximum pin the scale instead of auto fitting.",
+    "code": "Public Sub Build027(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Axis limits\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 50\n\tChart.AxisSuffix = \"k\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Requests\", 0)\n\tChart.AddValues(DS0, Array(12, 25, 18, 42, 35))\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 28,
+    "padded": "028",
+    "source": "frmExample028.bas",
+    "title": "Limit lines",
+    "note": "AddLimitLine draws threshold and target lines with optional dash styles.",
+    "code": "Public Sub Build028(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Limit lines\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AddLimitLine(\"Target\", 25, \"#FFFF0000\", 2, True)\n\tChart.AddLimitLine(\"Warning\", 15, \"#FFFF8C00\", 1.5, False)\n\tDim DS0 As Int = Chart.AddDataSet(\"Actual\", 0)\n\tChart.AddValues(DS0, Array(18, 26, 22, 34, 29))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 29,
+    "padded": "029",
+    "source": "frmExample029.bas",
+    "title": "Straight line",
+    "note": "LineMode = MODE_LINEAR together with DrawCirclesEnabled = False.",
+    "code": "Public Sub Build029(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Straight line\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.DrawCirclesEnabled = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Trend\", 0)\n\tChart.AddValues(DS0, Array(8, 16, 11, 24, 19))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 30,
+    "padded": "030",
+    "source": "frmExample030.bas",
+    "title": "Dashed lines",
+    "note": "A series Map with dashed = True draws dashed. Solid and dashed series mix on one chart.",
+    "code": "Public Sub Build030(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Dashed lines\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.DrawCirclesEnabled = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Actual\", 0)\n\tChart.AddValues(DS0, Array(8, 16, 11, 24, 19))\n\tDim DS1 As Int = Chart.AddDataSet(\"Target\", 0)\n\tChart.AddValues(DS1, Array(14, 14, 18, 18, 22))\n\tChart.SetDataSetDashed(DS1, True)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 31,
+    "padded": "031",
+    "source": "frmExample031.bas",
+    "title": "No grid",
+    "note": "DrawGrid = False removes the background grid lines.",
+    "code": "Public Sub Build031(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"No grid\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.DrawGrid = False\n\tChart.AllowZoom = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Trend\", 0)\n\tChart.AddValues(DS0, Array(8, 16, 11, 24, 19))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 32,
+    "padded": "032",
+    "source": "frmExample032.bas",
+    "title": "Pan and zoom off",
+    "note": "AllowZoom and DragEnabled turn the touch gestures off.",
+    "code": "Public Sub Build032(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pan and zoom off\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AllowZoom = False\n\tChart.DragEnabled = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Trend\", 0)\n\tChart.AddValues(DS0, Array(8, 16, 11, 24, 19))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 33,
+    "padded": "033",
+    "source": "frmExample033.bas",
+    "title": "Custom palette",
+    "note": "Palette is a List of colors that the series cycle through.",
+    "code": "Public Sub Build033(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Custom palette\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim Pal As List\n\tPal.Initialize\n\tPal.Add(\"#FF6750A4\")\n\tPal.Add(\"#FF008577\")\n\tPal.Add(\"#FFC63E3E\")\n\tChart.Palette = Pal\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", 0)\n\tChart.AddValues(DS0, Array(10, 16, 13, 22, 28))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 34,
+    "padded": "034",
+    "source": "frmExample034.bas",
+    "title": "Legend hidden",
+    "note": "LegendEnabled = LEGEND_HIDE switches the legend off explicitly.",
+    "code": "Public Sub Build034(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Legend hidden\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"North\", 0)\n\tChart.AddValues(DS0, Array(12, 18, 15, 26))\n\tDim DS1 As Int = Chart.AddDataSet(\"South\", 0)\n\tChart.AddValues(DS1, Array(8, 14, 20, 22))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 35,
+    "padded": "035",
+    "source": "frmExample035.bas",
+    "title": "Legend at bottom",
+    "note": "LegendPosition = LEGEND_BOTTOM moves the legend under the plot.",
+    "code": "Public Sub Build035(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Legend at bottom\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tDim DS0 As Int = Chart.AddDataSet(\"North\", 0)\n\tChart.AddValues(DS0, Array(12, 18, 15, 26))\n\tDim DS1 As Int = Chart.AddDataSet(\"South\", 0)\n\tChart.AddValues(DS1, Array(8, 14, 20, 22))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 36,
+    "padded": "036",
+    "source": "frmExample036.bas",
+    "title": "Legend at top",
+    "note": "LegendPosition = LEGEND_TOP moves the legend above the plot.",
+    "code": "Public Sub Build036(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Legend at top\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tDim DS0 As Int = Chart.AddDataSet(\"North\", 0)\n\tChart.AddValues(DS0, Array(12, 18, 15, 26))\n\tDim DS1 As Int = Chart.AddDataSet(\"South\", 0)\n\tChart.AddValues(DS1, Array(8, 14, 20, 22))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 37,
+    "padded": "037",
+    "source": "frmExample037.bas",
+    "title": "Dual Y-Axis",
+    "note": "Temperature on Left axis, Pressure on Right axis with independent auto scaling.",
+    "code": "Public Sub Build037(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Dual Y-Axis\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.ShowRightAxis = True\n\tDim DS0 As Int = Chart.AddDataSet(\"Temperature\", \"#FFE65100\")\n\tChart.AddValues(DS0, Array(21, 23, 27, 26, 22))\n\tDim DS1 As Int = Chart.AddDataSet(\"Pressure\", \"#FF1E88E5\")\n\tChart.AddValues(DS1, Array(1012, 1015, 1008, 1010, 1014))\n\tChart.SetDataSetAxis(DS1, \"right\")\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 38,
+    "padded": "038",
+    "source": "frmExample038.bas",
+    "title": "Positive negative column",
+    "note": "Gains and losses plotted above and below zero with per-entry color customization.",
+    "code": "Public Sub Build038(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Positive negative column\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Quarterly Return\"\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Quarterly Return\", 0)\n\tChart.AddValues(DS0, Array(12.5, -8.3, 15.0, -4.2, 22.1, -11.0))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2E7D32\", \"#FFC62828\", \"#FF2E7D32\", \"#FFC62828\", \"#FF2E7D32\", \"#FFC62828\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q5\", \"Q6\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 39,
+    "padded": "039",
+    "source": "frmExample039.bas",
+    "title": "Negative horizontal bar",
+    "note": "Horizontal bars with surplus and deficit entries centered around the zero line.",
+    "code": "Public Sub Build039(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Negative horizontal bar\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Trade Delta\", 0)\n\tChart.AddValues(DS0, Array(45, -28, 62, -15, 33))\n\tChart.SetDataSetColors(DS0, Array(\"#FF008577\", \"#FFC62828\", \"#FF008577\", \"#FFC62828\", \"#FF008577\"))\n\tChart.AddLabels(Array(\"Energy\", \"Tech\", \"Auto\", \"Retail\", \"Finance\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 40,
+    "padded": "040",
+    "source": "frmExample040.bas",
+    "title": "Stepped line",
+    "note": "LineMode = MODE_STEPPED produces a clean staircase plot for rate transitions.",
+    "code": "Public Sub Build040(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Stepped line\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.LineMode = Chart.MODE_STEPPED\n\tChart.AxisSuffix = \"%\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Benchmark Rate\", 0)\n\tChart.AddValues(DS0, Array(1.25, 1.25, 1.50, 1.75, 1.75, 2.25, 2.00))\n\tChart.AddLabels(Array(\"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 41,
+    "padded": "041",
+    "source": "frmExample041.bas",
+    "title": "Sine wave bars",
+    "note": "Mathematical sine wave oscillating smoothly across 16 columns.",
+    "code": "Public Sub Build041(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Sine wave bars\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AxisMinimum = -1.2\n\tChart.AxisMaximum = 1.2\n\tChart.XLabelAngle = -90\n\tDim DS0 As Int = Chart.AddDataSet(\"Sin(x)\", 0)\n\tDim SineVals As List = Array(0.0, 0.38, 0.71, 0.92, 1.0, 0.92, 0.71, 0.38, 0.0, -0.38, -0.71, -0.92, -1.0, -0.92, -0.71, -0.38)\n\tChart.AddValues(DS0, SineVals)\n\tDim SineColors As List\n\tSineColors.Initialize\n\tDim SinBlue As String = \"#FF2196F3\"\n\tDim SinRed As String = \"#FFF44336\"\n\tFor Each sv As Double In SineVals\n\t\tIf sv >= 0 Then SineColors.Add(SinBlue) Else SineColors.Add(SinRed)\n\tNext\n\tChart.SetDataSetColors(DS0, SineColors)\n\tChart.AddLabels(Array(\"0\", \"22\", \"45\", \"67\", \"90\", \"112\", \"135\", \"157\", \"180\", \"202\", \"225\", \"247\", \"270\", \"292\", \"315\", \"337\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 42,
+    "padded": "042",
+    "source": "frmExample042.bas",
+    "title": "Scatter shapes",
+    "note": "Distinct per-series point shapes: Triangle, Circle, and Square on one chart.",
+    "code": "Public Sub Build042(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Scatter shapes\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_SCATTER\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.ScatterShapeSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Triangles\", \"#FFE65100\")\n\tDim T0 As List = Array(Array(1, 14), Array(2, 22), Array(4, 18), Array(6, 29))\n\tDim i As Int\n\tFor i = 0 To T0.Size - 1\n\t\tDim P0() As Object = T0.Get(i)\n\t\tChart.AddDataSetEntry(DS0, P0(0), P0(1))\n\tNext\n\tChart.SetDataSetShape(DS0, Chart.SHAPE_TRIANGLE)\n\tDim DS1 As Int = Chart.AddDataSet(\"Circles\", \"#FF1E88E5\")\n\tDim T1 As List = Array(Array(1.5, 10), Array(3, 26), Array(5, 15), Array(7, 33))\n\tFor i = 0 To T1.Size - 1\n\t\tDim P1() As Object = T1.Get(i)\n\t\tChart.AddDataSetEntry(DS1, P1(0), P1(1))\n\tNext\n\tChart.SetDataSetShape(DS1, Chart.SHAPE_CIRCLE)\n\tDim DS2 As Int = Chart.AddDataSet(\"Squares\", \"#FF4CAF50\")\n\tDim T2 As List = Array(Array(2, 8), Array(3.5, 19), Array(4.5, 24), Array(6.5, 12))\n\tFor i = 0 To T2.Size - 1\n\t\tDim P2() As Object = T2.Get(i)\n\t\tChart.AddDataSetEntry(DS2, P2(0), P2(1))\n\tNext\n\tChart.SetDataSetShape(DS2, Chart.SHAPE_SQUARE)\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 43,
+    "padded": "043",
+    "source": "frmExample043.bas",
+    "title": "High density line",
+    "note": "40-point continuous line with DrawCirclesEnabled = False demonstrating smooth rendering.",
+    "code": "Public Sub Build043(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"High density line\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.DrawCirclesEnabled = False\n\tChart.LineWidth = 1.5\n\tDim DS0 As Int = Chart.AddDataSet(\"Telemetry\", \"#FF008577\")\n\tDim HdList As List\n\tHdList.Initialize\n\tDim HdVal As Double = 40\n\tDim k As Int\n\tFor k = 0 To 39\n\tHdVal = HdVal + (k Mod 5) - 1.8\n\tHdList.Add(HdVal)\n\tNext\n\tChart.AddValues(DS0, HdList)\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 44,
+    "padded": "044",
+    "source": "frmExample044.bas",
+    "title": "24-Hour timeline",
+    "note": "24-hour timeline with timestamp intervals and filled spline curve.",
+    "code": "Public Sub Build044(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"24-Hour timeline\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Time\"\n\tChart.YTitle = \"Temperature (\" & Chr(176) & \"C)\"\n\tChart.AxisSuffix = Chr(176) & \"C\"\n\tChart.DrawFilledEnabled = True\n\tChart.FillAlpha = 50\n\tDim DS0 As Int = Chart.AddDataSet(\"Ambient Temp\", \"#FF6750A4\")\n\tChart.AddValues(DS0, Array(14, 12, 18, 27, 24, 19, 15))\n\tChart.AddLabels(Array(\"00:00\", \"04:00\", \"08:00\", \"12:00\", \"16:00\", \"20:00\", \"24:00\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 45,
+    "padded": "045",
+    "source": "frmExample045.bas",
+    "title": "Rotated labels",
+    "note": "XLabelAngle = -90 rotates category labels 90 degrees vertical so they never overlap.",
+    "code": "Public Sub Build045(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Rotated labels\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Month\"\n\tChart.YTitle = \"Traffic (k)\"\n\tChart.XLabelAngle = -90\n\tDim DS0 As Int = Chart.AddDataSet(\"Monthly Traffic\", 0)\n\tChart.AddValues(DS0, Array(120, 145, 180, 210, 260, 310, 290, 340, 390, 420, 460, 510))\n\tChart.AddLabels(Array(\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\", \"September\", \"October\", \"November\", \"December\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 46,
+    "padded": "046",
+    "source": "frmExample046.bas",
+    "title": "Title and subtitle",
+    "note": "Demonstrates Title and Subtitle header rows above the chart.",
+    "code": "Public Sub Build046(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Fiscal Year\"\n\tChart.YTitle = \"ARR ($M)\"\n\tChart.Title = \"Company Growth\"\n\tChart.ShowTitle = True\n\tChart.Subtitle = \"Annual recurring revenue in millions (USD)\"\n\tChart.ShowSubtitle = True\n\tDim DS0 As Int = Chart.AddDataSet(\"Annual Revenue\", \"#FF2196F3\")\n\tChart.AddValues(DS0, Array(12, 19, 28, 42, 65, 95))\n\tChart.AddLabels(Array(\"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 47,
+    "padded": "047",
+    "source": "frmExample047.bas",
+    "title": "Single series colors",
+    "note": "Single series where each bar has an individual color via NewSeriesColors.",
+    "code": "Public Sub Build047(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Single series colors\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Browser\"\n\tChart.YTitle = \"Market Share (%)\"\n\tChart.ValueTextColor = \"#FF232F3E\"\n\tChart.AxisSuffix = \"%\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Market Share\", 0)\n\tChart.AddValues(DS0, Array(62.5, 18.2, 5.4, 4.8, 3.1, 6.0))\n\tChart.SetDataSetColors(DS0, Array(\"#FF4285F4\", \"#FF34A853\", \"#FFFBBC05\", \"#FFEA4335\", \"#FF9C27B0\", \"#FF00BCD4\"))\n\tChart.AddLabels(Array(\"Chrome\", \"Safari\", \"Edge\", \"Firefox\", \"Opera\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 48,
+    "padded": "048",
+    "source": "frmExample048.bas",
+    "title": "Multi-line straight",
+    "note": "Multi-series line chart with LineMode = MODE_LINEAR (straight segments, not spline).",
+    "code": "Public Sub Build048(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Multi-line straight\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Month\"\n\tChart.YTitle = \"Units Sold\"\n\tChart.LineWidth = 2.5\n\tDim DS0 As Int = Chart.AddDataSet(\"Product A\", \"#FF2196F3\")\n\tChart.AddValues(DS0, Array(28, 42, 35, 50, 58, 65))\n\tDim DS1 As Int = Chart.AddDataSet(\"Product B\", \"#FF4CAF50\")\n\tChart.AddValues(DS1, Array(18, 26, 42, 38, 48, 52))\n\tDim DS2 As Int = Chart.AddDataSet(\"Product C\", \"#FFFF9800\")\n\tChart.AddValues(DS2, Array(35, 30, 22, 32, 36, 44))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 49,
+    "padded": "049",
+    "source": "frmExample049.bas",
+    "title": "Multi-series area",
+    "note": "DrawFilledEnabled = True across multiple series plots overlapping translucent area fills.",
+    "code": "Public Sub Build049(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Multi-series area\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Month\"\n\tChart.YTitle = \"Traffic (k)\"\n\tChart.DrawFilledEnabled = True\n\tChart.FillAlpha = 70\n\tChart.LineWidth = 2\n\tChart.CircleRadius = 3\n\tDim DS0 As Int = Chart.AddDataSet(\"Desktop\", \"#FF4285F4\")\n\tChart.AddValues(DS0, Array(45, 52, 60, 58, 65, 72))\n\tDim DS1 As Int = Chart.AddDataSet(\"Mobile\", \"#FFEA4335\")\n\tChart.AddValues(DS1, Array(25, 34, 42, 50, 56, 68))\n\tDim DS2 As Int = Chart.AddDataSet(\"Tablet\", \"#FF34A853\")\n\tChart.AddValues(DS2, Array(12, 16, 15, 19, 22, 25))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 50,
+    "padded": "050",
+    "source": "frmExample050.bas",
+    "title": "Multi-series gradient",
+    "note": "Same three series, but FillGradient = True fades each series in its own color.",
+    "code": "Public Sub Build050(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Multi-series gradient\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Month\"\n\tChart.YTitle = \"Traffic (k)\"\n\tChart.DrawFilledEnabled = True\n\tChart.FillGradient = True\n\tChart.LineWidth = 2\n\tChart.CircleRadius = 3\n\tDim DS0 As Int = Chart.AddDataSet(\"Desktop\", \"#FF4285F4\")\n\tChart.AddValues(DS0, Array(45, 52, 60, 58, 65, 72))\n\tDim DS1 As Int = Chart.AddDataSet(\"Mobile\", \"#FFEA4335\")\n\tChart.AddValues(DS1, Array(25, 34, 42, 50, 56, 68))\n\tDim DS2 As Int = Chart.AddDataSet(\"Tablet\", \"#FF34A853\")\n\tChart.AddValues(DS2, Array(12, 16, 15, 19, 22, 25))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 51,
+    "padded": "051",
+    "source": "frmExample051.bas",
+    "title": "Empty state",
+    "note": "Empty data is fine. NoDataText explains why nothing is drawn.",
+    "code": "Public Sub Build051(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Empty state\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.NoDataText = \"No matching records\"\n\t'An empty dataset still marks data as set, so the renderer runs\n\t'and shows NoDataText — same as SetData with empty lists.\n\tChart.AddDataSet(\"\", 0)\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 52,
+    "padded": "052",
+    "source": "frmExample052.bas",
+    "title": "Animate X and Y",
+    "note": "AnimateXY = True animates both X and Y axes simultaneously over the animation duration.",
+    "code": "Public Sub Build052(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Animate X and Y\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AnimateXYEnabled = True\n\tChart.AnimationDuration = 1200\n\tChart.DrawFilledEnabled = True\n\tChart.FillAlpha = 60\n\tDim DS0 As Int = Chart.AddDataSet(\"Product Line\", \"#FF2196F3\")\n\tChart.AddValues(DS0, Array(15, 28, 42, 38, 62, 75))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 53,
+    "padded": "053",
+    "source": "frmExample053.bas",
+    "title": "Animate XY columns",
+    "note": "AnimateXY on column charts grows bars horizontally and vertically at the same time.",
+    "code": "Public Sub Build053(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Animate XY columns\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AnimateXYEnabled = True\n\tChart.AnimationDuration = 1200\n\tDim DS0 As Int = Chart.AddDataSet(\"Quarterly Revenue\", \"#FF6750A4\")\n\tChart.AddValues(DS0, Array(35, 60, 48, 82))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 54,
+    "padded": "054",
+    "source": "frmExample054.bas",
+    "title": "Realtime streaming",
+    "note": "Live dynamic data feed updated at 60ms. Tap chart to pause/resume, long-press to clear.",
+    "code": "Public Sub Build054(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Samples\"\n\tChart.YTitle = \"Voltage (mV)\"\n\tChart.DrawCirclesEnabled = False\n\tChart.LineWidth = 2.5\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.Title = \"Realtime Live Feed\"\n\tChart.ShowTitle = True\n\tChart.Subtitle = \"Tap chart to Pause/Resume stream\"\n\tChart.ShowSubtitle = True\n\tChart.AddDataSet(\"Live Sensor\", \"#FF03A9F4\")\n\tChart.EndUpdate\n\tDim k As Int\n\tFor k = 1 To 12\n\t\tDim wave As Double = 50 + Sin(k * 0.12) * 25 + Cos(k * 0.28) * 10 + (((Rnd(0, 1000) / 1000.0) * 5) - 2.5)\n\t\tChart.AddRealtimeValue(wave, 0, 35)\n\tNext\nEnd Sub"
+  },
+  {
+    "index": 55,
+    "padded": "055",
+    "source": "frmExample055.bas",
+    "title": "Nightfall: Revenue",
+    "note": "Nightfall line chart: cubic spline, gradient fill, pill tooltip on highlighted October point, delta badge +9.4%.",
+    "code": "Public Sub Build055(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Revenue\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Monthly, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+9.4%\"\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LineWidth = 3\n\tChart.DrawCirclesEnabled = False\n\tChart.FillGradient = True\n\tChart.DashedHighlightLine = True\n\tChart.HighlightIndex = 9\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 30\n\tChart.AxisMaximum = 110\n\tChart.LabelCount = 5\n\tChart.SetExtraOffsets(6, 8, 6, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", \"#FF2FB4B6\")\n\tChart.AddValues(DS0, Array(42, 48, 45, 60, 58, 72, 70, 84, 79, 92, 88, 97))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 56,
+    "padded": "056",
+    "source": "frmExample056.bas",
+    "title": "Nightfall: Orders",
+    "note": "Nightfall bar chart: rounded bars with vertical gradient, highlighted Q2 2026 bar (82) with pill marker.",
+    "code": "Public Sub Build056(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Orders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"2025 to 2026\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.55\n\tChart.BarCornerRadius = 7\n\tChart.BarGradient = True\n\tChart.HighlightIndex = 5\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", \"#FF2FB4B6\")\n\tChart.AddValues(DS0, Array(38, 52, 46, 70, 64, 82, 58, 74))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF8B7CF6\", \"#FF2FB4B6\", \"#FF2FB4B6\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 57,
+    "padded": "057",
+    "source": "frmExample057.bas",
+    "title": "Nightfall: Budget",
+    "note": "Nightfall horizontal bar chart: corner radius 11, background track shadow, percentage value labels, no axis lines.",
+    "code": "Public Sub Build057(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Budget\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Share of monthly spend\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 11\n\tChart.BarGradient = True\n\tChart.DrawBarShadow = True\n\tChart.Decimals = 0\n\tChart.AxisSuffix = \"%\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 80\n\tDim ThPal As List = Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\")\n\tChart.Palette = ThPal\n\tChart.SetExtraOffsets(4, 4, 4, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Budget\", \"#FF2FB4B6\")\n\tChart.AddValues(DS0, Array(18, 28, 36, 48, 64))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\"))\n\tChart.AddLabels(Array(\"Other\", \"Fun\", \"Travel\", \"Food\", \"Rent\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 58,
+    "padded": "058",
+    "source": "frmExample058.bas",
+    "title": "Nightfall: Sessions",
+    "note": "Nightfall donut chart: 72% hole, rounded slice ends, 2-line styled center text (44% Mobile), vertical legend on right.",
+    "code": "Public Sub Build058(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Sessions\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Last 30 days\"\n\tChart.ShowSubtitle = True\n\tChart.Palette = Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\")\n\tChart.HoleRadius = 72\n\tChart.TransparentCircleRadius = 0\n\tChart.DrawRoundedSlices = True\n\tChart.SliceSpace = 3\n\tChart.DrawEntryLabels = False\n\tChart.DrawValues = False\n\tChart.CenterText = \"44%\"\n\tChart.CenterSubtext = \"Mobile\"\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_RIGHT\n\tChart.LegendFontSize = 12\n\tChart.LegendFormSize = 10\n\tChart.SetExtraOffsets(0, 0, 24, 0)\n\tDim DS0 As Int = Chart.AddDataSet(\"\", 0)\n\tChart.AddValues(DS0, Array(44, 28, 18, 10))\n\tChart.AddLabels(Array(\"Mobile\", \"Web\", \"Desktop\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 59,
+    "padded": "059",
+    "source": "frmExample059.bas",
+    "title": "Nightfall: Spend",
+    "note": "Nightfall stacked bar chart: 8 months across 3 categories with corner radius 6.",
+    "code": "Public Sub Build059(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Spend\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Stacked, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Tech\", \"Marketing\", \"Operations\")\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tChart.BarWidth = 0.55\n\tChart.PillShape = True\n\tChart.StackGap = 3\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.ValueAngle = -45\n\tDim DS0 As Int = Chart.AddDataSet(\"Spend\", \"#FF2FB4B6\")\n\tChart.AddDataSetStack(DS0, Array(30, 20, 12))\n\tChart.AddDataSetStack(DS0, Array(42, 18, 16))\n\tChart.AddDataSetStack(DS0, Array(36, 26, 10))\n\tChart.AddDataSetStack(DS0, Array(50, 22, 20))\n\tChart.AddDataSetStack(DS0, Array(44, 30, 14))\n\tChart.AddDataSetStack(DS0, Array(58, 24, 18))\n\tChart.AddDataSetStack(DS0, Array(40, 20, 22))\n\tChart.AddDataSetStack(DS0, Array(52, 28, 16))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\"))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 60,
+    "padded": "060",
+    "source": "frmExample060.bas",
+    "title": "Nightfall: ACME Corp",
+    "note": "Nightfall candlestick chart: 20 periods, filled green/coral candles, 1.5 shadow width, delta badge +2.1%.",
+    "code": "Public Sub Build060(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: ACME Corp\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"5 min candles\"\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+2.1%\"\n\tChart.CandleIncreasingColor = \"#FF5DD39E\"\n\tChart.CandleDecreasingColor = \"#FFF97066\"\n\tChart.CandleIncreasingFill = True\n\tChart.CandleBarSpace = 0.25\n\tChart.AxisMinimum = 80\n\tChart.AxisMaximum = 160\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"ACME\", 0)\n\tChart.AddDataSetCandle(DS0, 129, 114, 118, 127)\n\tChart.AddDataSetCandle(DS0, 138, 126, 127, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 126)\n\tChart.AddDataSetCandle(DS0, 127, 119, 126, 123)\n\tChart.AddDataSetCandle(DS0, 131, 121, 123, 127)\n\tChart.AddDataSetCandle(DS0, 132, 126, 127, 127)\n\tChart.AddDataSetCandle(DS0, 139, 126, 127, 136)\n\tChart.AddDataSetCandle(DS0, 137, 128, 136, 133)\n\tChart.AddDataSetCandle(DS0, 146, 131, 133, 142)\n\tChart.AddDataSetCandle(DS0, 150, 137, 142, 149)\n\tChart.AddDataSetCandle(DS0, 150, 142, 149, 144)\n\tChart.AddDataSetCandle(DS0, 149, 141, 144, 148)\n\tChart.AddDataSetCandle(DS0, 150, 147, 148, 148)\n\tChart.AddDataSetCandle(DS0, 150, 143, 148, 148)\n\tChart.AddDataSetCandle(DS0, 151, 141, 148, 145)\n\tChart.AddDataSetCandle(DS0, 146, 137, 145, 138)\n\tChart.AddDataSetCandle(DS0, 143, 130, 138, 134)\n\tChart.AddDataSetCandle(DS0, 138, 131, 134, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 127)\n\tChart.AddDataSetCandle(DS0, 137, 122, 127, 134)\n\tChart.AddLabels(Array(\"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\", \"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 61,
+    "padded": "061",
+    "source": "frmExample061.bas",
+    "title": "Nightfall: Team profile",
+    "note": "Nightfall radar chart: translucent web background, dual skill polygons with alpha 56, bottom legend.",
+    "code": "Public Sub Build061(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Team profile\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Skills, 0 to 100\"\n\tChart.ShowSubtitle = True\n\tChart.FillAlpha = 56\n\tChart.LineWidth = 2.5\n\tChart.WebLineWidth = 1\n\tChart.WebColor = \"#FF64748B\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendFontSize = 11\n\tChart.LegendFormSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Last week\", \"#FF8B7CF6\")\n\tChart.AddValues(DS0, Array(50, 85, 40, 90, 80, 45))\n\tDim DS1 As Int = Chart.AddDataSet(\"This week\", \"#FF2FB4B6\")\n\tChart.AddValues(DS1, Array(90, 60, 80, 70, 50, 85))\n\tChart.AddLabels(Array(\"Speed\", \"Power\", \"Range\", \"Agility\", \"Stealth\", \"Armor\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 62,
+    "padded": "062",
+    "source": "frmExample062.bas",
+    "title": "Nightfall: Growth",
+    "note": "Nightfall combo chart: translucent violet bars and amber cubic spline with hollow dots.",
+    "code": "Public Sub Build062(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Growth\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Bars: users \" & Chr(183) & \" line: revenue\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 4\n\tChart.LineWidth = 3\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Users\", \"#8C8B7CF6\")\n\tChart.AddValues(DS0, Array(40, 55, 48, 66, 60, 78, 70, 86, 74, 90, 82, 95))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Revenue\", \"#FFF5B041\")\n\tChart.AddValues(DS1, Array(30, 42, 38, 50, 52, 60, 58, 66, 64, 72, 70, 80))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 63,
+    "padded": "063",
+    "source": "frmExample063.bas",
+    "title": "Nightfall: Deal size",
+    "note": "Nightfall bubble chart: 16 deals across probabilities and stages with translucent palette colors.",
+    "code": "Public Sub Build063(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall: Deal size\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"By probability\"\n\tChart.ShowSubtitle = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Deals\", 0)\n\tChart.AddDataSetBubble(DS0, 0.2, 50, 9)\n\tChart.AddDataSetBubble(DS0, 0.5, 49, 13)\n\tChart.AddDataSetBubble(DS0, 0.6, 41, 8)\n\tChart.AddDataSetBubble(DS0, 0.6, 37, 37)\n\tChart.AddDataSetBubble(DS0, 1.9, 39, 30)\n\tChart.AddDataSetBubble(DS0, 2.3, 28, 10)\n\tChart.AddDataSetBubble(DS0, 2.3, 18, 35)\n\tChart.AddDataSetBubble(DS0, 3.4, 55, 15)\n\tChart.AddDataSetBubble(DS0, 4.1, 41, 31)\n\tChart.AddDataSetBubble(DS0, 4.1, 30, 15)\n\tChart.AddDataSetBubble(DS0, 4.2, 47, 18)\n\tChart.AddDataSetBubble(DS0, 4.6, 67, 30)\n\tChart.AddDataSetBubble(DS0, 4.7, 37, 26)\n\tChart.AddDataSetBubble(DS0, 5.4, 71, 17)\n\tChart.AddDataSetBubble(DS0, 5.8, 74, 24)\n\tChart.AddDataSetBubble(DS0, 5.9, 69, 28)\n\tChart.SetDataSetColors(DS0, Array(\"#962FB4B6\", \"#96F97066\", \"#96F5B041\", \"#968B7CF6\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 64,
+    "padded": "064",
+    "source": "frmExample064.bas",
+    "title": "Cyberpunk: Revenue",
+    "note": "Cyberpunk line chart: high-contrast dark neon styling, cubic spline, cyan glow gradient fill, pill tooltip.",
+    "code": "Public Sub Build064(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Revenue\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"Monthly, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+9.4%\"\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LineWidth = 3\n\tChart.DrawCirclesEnabled = False\n\tChart.FillGradient = True\n\tChart.DashedHighlightLine = True\n\tChart.HighlightIndex = 9\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 30\n\tChart.AxisMaximum = 110\n\tChart.LabelCount = 5\n\tChart.SetExtraOffsets(6, 8, 6, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", \"#FF00F0FF\")\n\tChart.AddValues(DS0, Array(42, 48, 45, 60, 58, 72, 70, 84, 79, 92, 88, 97))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 65,
+    "padded": "065",
+    "source": "frmExample065.bas",
+    "title": "Cyberpunk: Orders",
+    "note": "Cyberpunk bar chart: neon rounded bars on dark canvas, pink highlight bar with pill marker.",
+    "code": "Public Sub Build065(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Orders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"2025 to 2026\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.55\n\tChart.BarCornerRadius = 7\n\tChart.BarGradient = True\n\tChart.HighlightIndex = 5\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", \"#FF00F0FF\")\n\tChart.AddValues(DS0, Array(38, 52, 46, 70, 64, 82, 58, 74))\n\tChart.SetDataSetColors(DS0, Array(\"#FF00F0FF\", \"#FF00F0FF\", \"#FF00F0FF\", \"#FF00F0FF\", \"#FF00F0FF\", \"#FFFF0055\", \"#FF00F0FF\", \"#FF00F0FF\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 66,
+    "padded": "066",
+    "source": "frmExample066.bas",
+    "title": "Cyberpunk: Budget",
+    "note": "Cyberpunk horizontal bar chart: corner radius 11, neon track shadows, percentage value labels.",
+    "code": "Public Sub Build066(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Budget\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"Share of monthly spend\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 11\n\tChart.BarGradient = True\n\tChart.DrawBarShadow = True\n\tChart.Decimals = 0\n\tChart.AxisSuffix = \"%\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 80\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tDim ThPal As List = Array(\"#FF00F0FF\", \"#FFFF0055\", \"#FFFFE600\", \"#FF7928CA\", \"#FF00FF66\")\n\tChart.Palette = ThPal\n\tChart.SetExtraOffsets(4, 4, 4, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Budget\", \"#FF00F0FF\")\n\tChart.AddValues(DS0, Array(18, 28, 36, 48, 64))\n\tChart.SetDataSetColors(DS0, Array(\"#FF00F0FF\", \"#FFFF0055\", \"#FFFFE600\", \"#FF7928CA\", \"#FF00FF66\"))\n\tChart.AddLabels(Array(\"Other\", \"Fun\", \"Travel\", \"Food\", \"Rent\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 67,
+    "padded": "067",
+    "source": "frmExample067.bas",
+    "title": "Cyberpunk: Sessions",
+    "note": "Cyberpunk donut chart: 72% hole, rounded slice ends, neon palette, 2-line center text.",
+    "code": "Public Sub Build067(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Sessions\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"Last 30 days\"\n\tChart.ShowSubtitle = True\n\tChart.Palette = Array(\"#FF00F0FF\", \"#FFFF0055\", \"#FFFFE600\", \"#FF7928CA\", \"#FF00FF66\")\n\tChart.HoleRadius = 72\n\tChart.TransparentCircleRadius = 0\n\tChart.DrawRoundedSlices = True\n\tChart.SliceSpace = 3\n\tChart.DrawEntryLabels = False\n\tChart.DrawValues = False\n\tChart.CenterText = \"44%\"\n\tChart.CenterSubtext = \"Mobile\"\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_RIGHT\n\tChart.LegendFontSize = 12\n\tChart.LegendFormSize = 10\n\tChart.SetExtraOffsets(0, 0, 24, 0)\n\tDim DS0 As Int = Chart.AddDataSet(\"\", 0)\n\tChart.AddValues(DS0, Array(44, 28, 18, 10))\n\tChart.AddLabels(Array(\"Mobile\", \"Web\", \"Desktop\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 68,
+    "padded": "068",
+    "source": "frmExample068.bas",
+    "title": "Cyberpunk: Spend",
+    "note": "Cyberpunk stacked bar chart: neon stacks across 8 months with corner radius 6.",
+    "code": "Public Sub Build068(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Spend\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"Stacked, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Tech\", \"Marketing\", \"Operations\")\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tChart.BarWidth = 0.55\n\tChart.PillShape = True\n\tChart.StackGap = 3\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.ValueAngle = -45\n\tDim DS0 As Int = Chart.AddDataSet(\"Spend\", \"#FF00F0FF\")\n\tChart.AddDataSetStack(DS0, Array(30, 20, 12))\n\tChart.AddDataSetStack(DS0, Array(42, 18, 16))\n\tChart.AddDataSetStack(DS0, Array(36, 26, 10))\n\tChart.AddDataSetStack(DS0, Array(50, 22, 20))\n\tChart.AddDataSetStack(DS0, Array(44, 30, 14))\n\tChart.AddDataSetStack(DS0, Array(58, 24, 18))\n\tChart.AddDataSetStack(DS0, Array(40, 20, 22))\n\tChart.AddDataSetStack(DS0, Array(52, 28, 16))\n\tChart.SetDataSetColors(DS0, Array(\"#FF00F0FF\", \"#FFFF0055\", \"#FFFFE600\", \"#FF7928CA\", \"#FF00FF66\"))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 69,
+    "padded": "069",
+    "source": "frmExample069.bas",
+    "title": "Cyberpunk: ACME Corp",
+    "note": "Cyberpunk candlestick chart: neon green and neon pink candles on dark background.",
+    "code": "Public Sub Build069(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: ACME Corp\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"5 min candles\"\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+2.1%\"\n\tChart.CandleIncreasingColor = \"#FF00FF66\"\n\tChart.CandleDecreasingColor = \"#FFFF0055\"\n\tChart.CandleIncreasingFill = True\n\tChart.CandleBarSpace = 0.25\n\tChart.AxisMinimum = 80\n\tChart.AxisMaximum = 160\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"ACME\", 0)\n\tChart.AddDataSetCandle(DS0, 129, 114, 118, 127)\n\tChart.AddDataSetCandle(DS0, 138, 126, 127, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 126)\n\tChart.AddDataSetCandle(DS0, 127, 119, 126, 123)\n\tChart.AddDataSetCandle(DS0, 131, 121, 123, 127)\n\tChart.AddDataSetCandle(DS0, 132, 126, 127, 127)\n\tChart.AddDataSetCandle(DS0, 139, 126, 127, 136)\n\tChart.AddDataSetCandle(DS0, 137, 128, 136, 133)\n\tChart.AddDataSetCandle(DS0, 146, 131, 133, 142)\n\tChart.AddDataSetCandle(DS0, 150, 137, 142, 149)\n\tChart.AddDataSetCandle(DS0, 150, 142, 149, 144)\n\tChart.AddDataSetCandle(DS0, 149, 141, 144, 148)\n\tChart.AddDataSetCandle(DS0, 150, 147, 148, 148)\n\tChart.AddDataSetCandle(DS0, 150, 143, 148, 148)\n\tChart.AddDataSetCandle(DS0, 151, 141, 148, 145)\n\tChart.AddDataSetCandle(DS0, 146, 137, 145, 138)\n\tChart.AddDataSetCandle(DS0, 143, 130, 138, 134)\n\tChart.AddDataSetCandle(DS0, 138, 131, 134, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 127)\n\tChart.AddDataSetCandle(DS0, 137, 122, 127, 134)\n\tChart.AddLabels(Array(\"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\", \"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 70,
+    "padded": "070",
+    "source": "frmExample070.bas",
+    "title": "Cyberpunk: Team profile",
+    "note": "Cyberpunk radar chart: glowing cyan web, dual neon polygons with alpha 56, bottom legend.",
+    "code": "Public Sub Build070(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Team profile\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"Skills, 0 to 100\"\n\tChart.ShowSubtitle = True\n\tChart.FillAlpha = 56\n\tChart.LineWidth = 2.5\n\tChart.WebLineWidth = 1\n\tChart.WebColor = \"#5000F0FF\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendFontSize = 11\n\tChart.LegendFormSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Last week\", \"#FF7928CA\")\n\tChart.AddValues(DS0, Array(50, 85, 40, 90, 80, 45))\n\tDim DS1 As Int = Chart.AddDataSet(\"This week\", \"#FF00F0FF\")\n\tChart.AddValues(DS1, Array(90, 60, 80, 70, 50, 85))\n\tChart.AddLabels(Array(\"Speed\", \"Power\", \"Range\", \"Agility\", \"Stealth\", \"Armor\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 71,
+    "padded": "071",
+    "source": "frmExample071.bas",
+    "title": "Cyberpunk: Growth",
+    "note": "Cyberpunk combo chart: translucent neon violet bars and yellow spline with hollow dots.",
+    "code": "Public Sub Build071(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Growth\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"Bars: users \" & Chr(183) & \" line: revenue\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 4\n\tChart.LineWidth = 3\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Users\", \"#8C7928CA\")\n\tChart.AddValues(DS0, Array(40, 55, 48, 66, 60, 78, 70, 86, 74, 90, 82, 95))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Revenue\", \"#FFFFE600\")\n\tChart.AddValues(DS1, Array(30, 42, 38, 50, 52, 60, 58, 66, 64, 72, 70, 80))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 72,
+    "padded": "072",
+    "source": "frmExample072.bas",
+    "title": "Cyberpunk: Deal size",
+    "note": "Cyberpunk bubble chart: translucent neon deals on dark canvas.",
+    "code": "Public Sub Build072(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Cyberpunk: Deal size\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyCyberpunkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF00F0FF\"\n\tChart.BadgeTextColor = \"#FF080B10\"\n\tChart.Subtitle = \"By probability\"\n\tChart.ShowSubtitle = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Deals\", 0)\n\tChart.AddDataSetBubble(DS0, 0.2, 50, 9)\n\tChart.AddDataSetBubble(DS0, 0.5, 49, 13)\n\tChart.AddDataSetBubble(DS0, 0.6, 41, 8)\n\tChart.AddDataSetBubble(DS0, 0.6, 37, 37)\n\tChart.AddDataSetBubble(DS0, 1.9, 39, 30)\n\tChart.AddDataSetBubble(DS0, 2.3, 28, 10)\n\tChart.AddDataSetBubble(DS0, 2.3, 18, 35)\n\tChart.AddDataSetBubble(DS0, 3.4, 55, 15)\n\tChart.AddDataSetBubble(DS0, 4.1, 41, 31)\n\tChart.AddDataSetBubble(DS0, 4.1, 30, 15)\n\tChart.AddDataSetBubble(DS0, 4.2, 47, 18)\n\tChart.AddDataSetBubble(DS0, 4.6, 67, 30)\n\tChart.AddDataSetBubble(DS0, 4.7, 37, 26)\n\tChart.AddDataSetBubble(DS0, 5.4, 71, 17)\n\tChart.AddDataSetBubble(DS0, 5.8, 74, 24)\n\tChart.AddDataSetBubble(DS0, 5.9, 69, 28)\n\tChart.SetDataSetColors(DS0, Array(\"#9600F0FF\", \"#96FF0055\", \"#96FFE600\", \"#967928CA\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 73,
+    "padded": "073",
+    "source": "frmExample073.bas",
+    "title": "Material: Revenue",
+    "note": "Material line chart: Material Design green and blue palette, cubic spline, gradient fill.",
+    "code": "Public Sub Build073(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Revenue\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"Monthly, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+9.4%\"\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LineWidth = 3\n\tChart.DrawCirclesEnabled = False\n\tChart.FillGradient = True\n\tChart.DashedHighlightLine = True\n\tChart.HighlightIndex = 9\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 30\n\tChart.AxisMaximum = 110\n\tChart.LabelCount = 5\n\tChart.SetExtraOffsets(6, 8, 6, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", \"#FF2ECC71\")\n\tChart.AddValues(DS0, Array(42, 48, 45, 60, 58, 72, 70, 84, 79, 92, 88, 97))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 74,
+    "padded": "074",
+    "source": "frmExample074.bas",
+    "title": "Material: Orders",
+    "note": "Material bar chart: clean Material cards, highlighted quarter with pill marker.",
+    "code": "Public Sub Build074(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Orders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"2025 to 2026\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.55\n\tChart.BarCornerRadius = 7\n\tChart.BarGradient = True\n\tChart.HighlightIndex = 5\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", \"#FF2ECC71\")\n\tChart.AddValues(DS0, Array(38, 52, 46, 70, 64, 82, 58, 74))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2ECC71\", \"#FF2ECC71\", \"#FF2ECC71\", \"#FF2ECC71\", \"#FF2ECC71\", \"#FFE74C3C\", \"#FF2ECC71\", \"#FF2ECC71\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 75,
+    "padded": "075",
+    "source": "frmExample075.bas",
+    "title": "Material: Budget",
+    "note": "Material horizontal bar chart: 5 Material category colors, corner radius 11, value labels.",
+    "code": "Public Sub Build075(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Budget\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"Share of monthly spend\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 11\n\tChart.BarGradient = True\n\tChart.DrawBarShadow = True\n\tChart.Decimals = 0\n\tChart.AxisSuffix = \"%\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 80\n\tDim ThPal As List = Array(\"#FF2ECC71\", \"#FF3498DB\", \"#FFF1C40F\", \"#FFE74C3C\", \"#FF9B59B6\")\n\tChart.Palette = ThPal\n\tChart.SetExtraOffsets(4, 4, 4, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Budget\", \"#FF2ECC71\")\n\tChart.AddValues(DS0, Array(18, 28, 36, 48, 64))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2ECC71\", \"#FF3498DB\", \"#FFF1C40F\", \"#FFE74C3C\", \"#FF9B59B6\"))\n\tChart.AddLabels(Array(\"Other\", \"Fun\", \"Travel\", \"Food\", \"Rent\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 76,
+    "padded": "076",
+    "source": "frmExample076.bas",
+    "title": "Material: Sessions",
+    "note": "Material donut chart: Material primary hues, rounded ends, 2-line styled center text.",
+    "code": "Public Sub Build076(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Sessions\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"Last 30 days\"\n\tChart.ShowSubtitle = True\n\tChart.Palette = Array(\"#FF2ECC71\", \"#FF3498DB\", \"#FFF1C40F\", \"#FFE74C3C\", \"#FF9B59B6\")\n\tChart.HoleRadius = 72\n\tChart.TransparentCircleRadius = 0\n\tChart.DrawRoundedSlices = True\n\tChart.SliceSpace = 3\n\tChart.DrawEntryLabels = False\n\tChart.DrawValues = False\n\tChart.CenterText = \"44%\"\n\tChart.CenterSubtext = \"Mobile\"\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_RIGHT\n\tChart.LegendFontSize = 12\n\tChart.LegendFormSize = 10\n\tChart.SetExtraOffsets(0, 0, 24, 0)\n\tDim DS0 As Int = Chart.AddDataSet(\"\", 0)\n\tChart.AddValues(DS0, Array(44, 28, 18, 10))\n\tChart.AddLabels(Array(\"Mobile\", \"Web\", \"Desktop\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 77,
+    "padded": "077",
+    "source": "frmExample077.bas",
+    "title": "Material: Spend",
+    "note": "Material stacked bar chart: green, blue, yellow stacked bars with corner radius 6.",
+    "code": "Public Sub Build077(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Spend\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"Stacked, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Tech\", \"Marketing\", \"Operations\")\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tChart.BarWidth = 0.55\n\tChart.PillShape = True\n\tChart.StackGap = 3\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.ValueAngle = -45\n\tDim DS0 As Int = Chart.AddDataSet(\"Spend\", \"#FF2ECC71\")\n\tChart.AddDataSetStack(DS0, Array(30, 20, 12))\n\tChart.AddDataSetStack(DS0, Array(42, 18, 16))\n\tChart.AddDataSetStack(DS0, Array(36, 26, 10))\n\tChart.AddDataSetStack(DS0, Array(50, 22, 20))\n\tChart.AddDataSetStack(DS0, Array(44, 30, 14))\n\tChart.AddDataSetStack(DS0, Array(58, 24, 18))\n\tChart.AddDataSetStack(DS0, Array(40, 20, 22))\n\tChart.AddDataSetStack(DS0, Array(52, 28, 16))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2ECC71\", \"#FF3498DB\", \"#FFF1C40F\", \"#FFE74C3C\", \"#FF9B59B6\"))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 78,
+    "padded": "078",
+    "source": "frmExample078.bas",
+    "title": "Material: ACME Corp",
+    "note": "Material candlestick chart: Material Green (up) and Material Red (down) filled bodies.",
+    "code": "Public Sub Build078(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: ACME Corp\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"5 min candles\"\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+2.1%\"\n\tChart.CandleIncreasingColor = \"#FF2ECC71\"\n\tChart.CandleDecreasingColor = \"#FFE74C3C\"\n\tChart.CandleIncreasingFill = True\n\tChart.CandleBarSpace = 0.25\n\tChart.AxisMinimum = 80\n\tChart.AxisMaximum = 160\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"ACME\", 0)\n\tChart.AddDataSetCandle(DS0, 129, 114, 118, 127)\n\tChart.AddDataSetCandle(DS0, 138, 126, 127, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 126)\n\tChart.AddDataSetCandle(DS0, 127, 119, 126, 123)\n\tChart.AddDataSetCandle(DS0, 131, 121, 123, 127)\n\tChart.AddDataSetCandle(DS0, 132, 126, 127, 127)\n\tChart.AddDataSetCandle(DS0, 139, 126, 127, 136)\n\tChart.AddDataSetCandle(DS0, 137, 128, 136, 133)\n\tChart.AddDataSetCandle(DS0, 146, 131, 133, 142)\n\tChart.AddDataSetCandle(DS0, 150, 137, 142, 149)\n\tChart.AddDataSetCandle(DS0, 150, 142, 149, 144)\n\tChart.AddDataSetCandle(DS0, 149, 141, 144, 148)\n\tChart.AddDataSetCandle(DS0, 150, 147, 148, 148)\n\tChart.AddDataSetCandle(DS0, 150, 143, 148, 148)\n\tChart.AddDataSetCandle(DS0, 151, 141, 148, 145)\n\tChart.AddDataSetCandle(DS0, 146, 137, 145, 138)\n\tChart.AddDataSetCandle(DS0, 143, 130, 138, 134)\n\tChart.AddDataSetCandle(DS0, 138, 131, 134, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 127)\n\tChart.AddDataSetCandle(DS0, 137, 122, 127, 134)\n\tChart.AddLabels(Array(\"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\", \"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 79,
+    "padded": "079",
+    "source": "frmExample079.bas",
+    "title": "Material: Team profile",
+    "note": "Material radar chart: Material purple and blue dual skill polygons, bottom legend.",
+    "code": "Public Sub Build079(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Team profile\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"Skills, 0 to 100\"\n\tChart.ShowSubtitle = True\n\tChart.FillAlpha = 56\n\tChart.LineWidth = 2.5\n\tChart.WebLineWidth = 1\n\tChart.WebColor = \"#FF64748B\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendFontSize = 11\n\tChart.LegendFormSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Last week\", \"#FFE74C3C\")\n\tChart.AddValues(DS0, Array(50, 85, 40, 90, 80, 45))\n\tDim DS1 As Int = Chart.AddDataSet(\"This week\", \"#FF2ECC71\")\n\tChart.AddValues(DS1, Array(90, 60, 80, 70, 50, 85))\n\tChart.AddLabels(Array(\"Speed\", \"Power\", \"Range\", \"Agility\", \"Stealth\", \"Armor\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 80,
+    "padded": "080",
+    "source": "frmExample080.bas",
+    "title": "Material: Growth",
+    "note": "Material combo chart: translucent Material purple bars with yellow cubic spline.",
+    "code": "Public Sub Build080(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Growth\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"Bars: users \" & Chr(183) & \" line: revenue\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 4\n\tChart.LineWidth = 3\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Users\", \"#8C9B59B6\")\n\tChart.AddValues(DS0, Array(40, 55, 48, 66, 60, 78, 70, 86, 74, 90, 82, 95))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Revenue\", \"#FFF1C40F\")\n\tChart.AddValues(DS1, Array(30, 42, 38, 50, 52, 60, 58, 66, 64, 72, 70, 80))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 81,
+    "padded": "081",
+    "source": "frmExample081.bas",
+    "title": "Material: Deal size",
+    "note": "Material bubble chart: translucent Material palette bubbles across deal stages.",
+    "code": "Public Sub Build081(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Material: Deal size\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyMaterialTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFE8F5E9\"\n\tChart.BadgeTextColor = \"#FF2E7D32\"\n\tChart.Subtitle = \"By probability\"\n\tChart.ShowSubtitle = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Deals\", 0)\n\tChart.AddDataSetBubble(DS0, 0.2, 50, 9)\n\tChart.AddDataSetBubble(DS0, 0.5, 49, 13)\n\tChart.AddDataSetBubble(DS0, 0.6, 41, 8)\n\tChart.AddDataSetBubble(DS0, 0.6, 37, 37)\n\tChart.AddDataSetBubble(DS0, 1.9, 39, 30)\n\tChart.AddDataSetBubble(DS0, 2.3, 28, 10)\n\tChart.AddDataSetBubble(DS0, 2.3, 18, 35)\n\tChart.AddDataSetBubble(DS0, 3.4, 55, 15)\n\tChart.AddDataSetBubble(DS0, 4.1, 41, 31)\n\tChart.AddDataSetBubble(DS0, 4.1, 30, 15)\n\tChart.AddDataSetBubble(DS0, 4.2, 47, 18)\n\tChart.AddDataSetBubble(DS0, 4.6, 67, 30)\n\tChart.AddDataSetBubble(DS0, 4.7, 37, 26)\n\tChart.AddDataSetBubble(DS0, 5.4, 71, 17)\n\tChart.AddDataSetBubble(DS0, 5.8, 74, 24)\n\tChart.AddDataSetBubble(DS0, 5.9, 69, 28)\n\tChart.SetDataSetColors(DS0, Array(\"#962ECC71\", \"#963498DB\", \"#96F1C40F\", \"#96E74C3C\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 82,
+    "padded": "082",
+    "source": "frmExample082.bas",
+    "title": "Pastel: Revenue",
+    "note": "Pastel line chart: soft editorial pastel palette, cubic spline, smooth gradient fill.",
+    "code": "Public Sub Build082(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Revenue\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Monthly, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+9.4%\"\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LineWidth = 3\n\tChart.DrawCirclesEnabled = False\n\tChart.FillGradient = True\n\tChart.DashedHighlightLine = True\n\tChart.HighlightIndex = 9\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 30\n\tChart.AxisMaximum = 110\n\tChart.LabelCount = 5\n\tChart.SetExtraOffsets(6, 8, 6, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", \"#FF405980\")\n\tChart.AddValues(DS0, Array(42, 48, 45, 60, 58, 72, 70, 84, 79, 92, 88, 97))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 83,
+    "padded": "083",
+    "source": "frmExample083.bas",
+    "title": "Pastel: Orders",
+    "note": "Pastel bar chart: soft muted columns, rose highlight with pill marker.",
+    "code": "Public Sub Build083(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Orders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"2025 to 2026\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.55\n\tChart.BarCornerRadius = 7\n\tChart.BarGradient = True\n\tChart.HighlightIndex = 5\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", \"#FF405980\")\n\tChart.AddValues(DS0, Array(38, 52, 46, 70, 64, 82, 58, 74))\n\tChart.SetDataSetColors(DS0, Array(\"#FF405980\", \"#FF405980\", \"#FF405980\", \"#FF405980\", \"#FF405980\", \"#FFBF8686\", \"#FF405980\", \"#FF405980\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 84,
+    "padded": "084",
+    "source": "frmExample084.bas",
+    "title": "Pastel: Budget",
+    "note": "Pastel horizontal bar chart: 5 soft editorial colors, percentage value labels.",
+    "code": "Public Sub Build084(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Budget\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Share of monthly spend\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 11\n\tChart.BarGradient = True\n\tChart.DrawBarShadow = True\n\tChart.Decimals = 0\n\tChart.AxisSuffix = \"%\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 80\n\tDim ThPal As List = Array(\"#FF405980\", \"#FF95A57C\", \"#FFD9B8A2\", \"#FFBF8686\", \"#FFB33050\")\n\tChart.Palette = ThPal\n\tChart.SetExtraOffsets(4, 4, 4, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Budget\", \"#FF405980\")\n\tChart.AddValues(DS0, Array(18, 28, 36, 48, 64))\n\tChart.SetDataSetColors(DS0, Array(\"#FF405980\", \"#FF95A57C\", \"#FFD9B8A2\", \"#FFBF8686\", \"#FFB33050\"))\n\tChart.AddLabels(Array(\"Other\", \"Fun\", \"Travel\", \"Food\", \"Rent\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 85,
+    "padded": "085",
+    "source": "frmExample085.bas",
+    "title": "Pastel: Sessions",
+    "note": "Pastel donut chart: elegant muted pastel slices, 72% hole, 2-line center text.",
+    "code": "Public Sub Build085(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Sessions\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Last 30 days\"\n\tChart.ShowSubtitle = True\n\tChart.Palette = Array(\"#FF405980\", \"#FF95A57C\", \"#FFD9B8A2\", \"#FFBF8686\", \"#FFB33050\")\n\tChart.HoleRadius = 72\n\tChart.TransparentCircleRadius = 0\n\tChart.DrawRoundedSlices = True\n\tChart.SliceSpace = 3\n\tChart.DrawEntryLabels = False\n\tChart.DrawValues = False\n\tChart.CenterText = \"44%\"\n\tChart.CenterSubtext = \"Mobile\"\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_RIGHT\n\tChart.LegendFontSize = 12\n\tChart.LegendFormSize = 10\n\tChart.SetExtraOffsets(0, 0, 24, 0)\n\tDim DS0 As Int = Chart.AddDataSet(\"\", 0)\n\tChart.AddValues(DS0, Array(44, 28, 18, 10))\n\tChart.AddLabels(Array(\"Mobile\", \"Web\", \"Desktop\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 86,
+    "padded": "086",
+    "source": "frmExample086.bas",
+    "title": "Pastel: Spend",
+    "note": "Pastel stacked bar chart: soft pastel stacks across 8 months with corner radius 6.",
+    "code": "Public Sub Build086(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Spend\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Stacked, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Tech\", \"Marketing\", \"Operations\")\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tChart.BarWidth = 0.55\n\tChart.PillShape = True\n\tChart.StackGap = 3\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FF2C3E50\"\n\tChart.ValueAngle = -45\n\tDim DS0 As Int = Chart.AddDataSet(\"Spend\", \"#FF405980\")\n\tChart.AddDataSetStack(DS0, Array(30, 20, 12))\n\tChart.AddDataSetStack(DS0, Array(42, 18, 16))\n\tChart.AddDataSetStack(DS0, Array(36, 26, 10))\n\tChart.AddDataSetStack(DS0, Array(50, 22, 20))\n\tChart.AddDataSetStack(DS0, Array(44, 30, 14))\n\tChart.AddDataSetStack(DS0, Array(58, 24, 18))\n\tChart.AddDataSetStack(DS0, Array(40, 20, 22))\n\tChart.AddDataSetStack(DS0, Array(52, 28, 16))\n\tChart.SetDataSetColors(DS0, Array(\"#FF405980\", \"#FF95A57C\", \"#FFD9B8A2\", \"#FFBF8686\", \"#FFB33050\"))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 87,
+    "padded": "087",
+    "source": "frmExample087.bas",
+    "title": "Pastel: ACME Corp",
+    "note": "Pastel candlestick chart: soft sage green and muted rose candle bodies.",
+    "code": "Public Sub Build087(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: ACME Corp\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"5 min candles\"\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+2.1%\"\n\tChart.CandleIncreasingColor = \"#FF95A57C\"\n\tChart.CandleDecreasingColor = \"#FFBF8686\"\n\tChart.CandleIncreasingFill = True\n\tChart.CandleBarSpace = 0.25\n\tChart.AxisMinimum = 80\n\tChart.AxisMaximum = 160\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"ACME\", 0)\n\tChart.AddDataSetCandle(DS0, 129, 114, 118, 127)\n\tChart.AddDataSetCandle(DS0, 138, 126, 127, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 126)\n\tChart.AddDataSetCandle(DS0, 127, 119, 126, 123)\n\tChart.AddDataSetCandle(DS0, 131, 121, 123, 127)\n\tChart.AddDataSetCandle(DS0, 132, 126, 127, 127)\n\tChart.AddDataSetCandle(DS0, 139, 126, 127, 136)\n\tChart.AddDataSetCandle(DS0, 137, 128, 136, 133)\n\tChart.AddDataSetCandle(DS0, 146, 131, 133, 142)\n\tChart.AddDataSetCandle(DS0, 150, 137, 142, 149)\n\tChart.AddDataSetCandle(DS0, 150, 142, 149, 144)\n\tChart.AddDataSetCandle(DS0, 149, 141, 144, 148)\n\tChart.AddDataSetCandle(DS0, 150, 147, 148, 148)\n\tChart.AddDataSetCandle(DS0, 150, 143, 148, 148)\n\tChart.AddDataSetCandle(DS0, 151, 141, 148, 145)\n\tChart.AddDataSetCandle(DS0, 146, 137, 145, 138)\n\tChart.AddDataSetCandle(DS0, 143, 130, 138, 134)\n\tChart.AddDataSetCandle(DS0, 138, 131, 134, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 127)\n\tChart.AddDataSetCandle(DS0, 137, 122, 127, 134)\n\tChart.AddLabels(Array(\"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\", \"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 88,
+    "padded": "088",
+    "source": "frmExample088.bas",
+    "title": "Pastel: Team profile",
+    "note": "Pastel radar chart: muted rose and blue dual polygons, soft grid.",
+    "code": "Public Sub Build088(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Team profile\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Skills, 0 to 100\"\n\tChart.ShowSubtitle = True\n\tChart.FillAlpha = 56\n\tChart.LineWidth = 2.5\n\tChart.WebLineWidth = 1\n\tChart.WebColor = \"#FF64748B\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendFontSize = 11\n\tChart.LegendFormSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Last week\", \"#FFBF8686\")\n\tChart.AddValues(DS0, Array(50, 85, 40, 90, 80, 45))\n\tDim DS1 As Int = Chart.AddDataSet(\"This week\", \"#FF405980\")\n\tChart.AddValues(DS1, Array(90, 60, 80, 70, 50, 85))\n\tChart.AddLabels(Array(\"Speed\", \"Power\", \"Range\", \"Agility\", \"Stealth\", \"Armor\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 89,
+    "padded": "089",
+    "source": "frmExample089.bas",
+    "title": "Pastel: Growth",
+    "note": "Pastel combo chart: translucent pastel blue bars with sand cubic spline.",
+    "code": "Public Sub Build089(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Growth\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"Bars: users \" & Chr(183) & \" line: revenue\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 4\n\tChart.LineWidth = 3\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Users\", \"#8C405980\")\n\tChart.AddValues(DS0, Array(40, 55, 48, 66, 60, 78, 70, 86, 74, 90, 82, 95))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Revenue\", \"#FFD9B8A2\")\n\tChart.AddValues(DS1, Array(30, 42, 38, 50, 52, 60, 58, 66, 64, 72, 70, 80))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 90,
+    "padded": "090",
+    "source": "frmExample090.bas",
+    "title": "Pastel: Deal size",
+    "note": "Pastel bubble chart: soft translucent pastel bubbles across stages.",
+    "code": "Public Sub Build090(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Pastel: Deal size\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyPastelTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.Subtitle = \"By probability\"\n\tChart.ShowSubtitle = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Deals\", 0)\n\tChart.AddDataSetBubble(DS0, 0.2, 50, 9)\n\tChart.AddDataSetBubble(DS0, 0.5, 49, 13)\n\tChart.AddDataSetBubble(DS0, 0.6, 41, 8)\n\tChart.AddDataSetBubble(DS0, 0.6, 37, 37)\n\tChart.AddDataSetBubble(DS0, 1.9, 39, 30)\n\tChart.AddDataSetBubble(DS0, 2.3, 28, 10)\n\tChart.AddDataSetBubble(DS0, 2.3, 18, 35)\n\tChart.AddDataSetBubble(DS0, 3.4, 55, 15)\n\tChart.AddDataSetBubble(DS0, 4.1, 41, 31)\n\tChart.AddDataSetBubble(DS0, 4.1, 30, 15)\n\tChart.AddDataSetBubble(DS0, 4.2, 47, 18)\n\tChart.AddDataSetBubble(DS0, 4.6, 67, 30)\n\tChart.AddDataSetBubble(DS0, 4.7, 37, 26)\n\tChart.AddDataSetBubble(DS0, 5.4, 71, 17)\n\tChart.AddDataSetBubble(DS0, 5.8, 74, 24)\n\tChart.AddDataSetBubble(DS0, 5.9, 69, 28)\n\tChart.SetDataSetColors(DS0, Array(\"#96405980\", \"#9695A57C\", \"#96D9B8A2\", \"#96BF8686\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 91,
+    "padded": "091",
+    "source": "frmExample091.bas",
+    "title": "Liberty: Revenue",
+    "note": "Liberty line chart: oceanic teal and mint palette, mint canvas, cubic spline gradient fill.",
+    "code": "Public Sub Build091(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Revenue\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"Monthly, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+9.4%\"\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LineWidth = 3\n\tChart.DrawCirclesEnabled = False\n\tChart.FillGradient = True\n\tChart.DashedHighlightLine = True\n\tChart.HighlightIndex = 9\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 30\n\tChart.AxisMaximum = 110\n\tChart.LabelCount = 5\n\tChart.SetExtraOffsets(6, 8, 6, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", \"#FF2A6D82\")\n\tChart.AddValues(DS0, Array(42, 48, 45, 60, 58, 72, 70, 84, 79, 92, 88, 97))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 92,
+    "padded": "092",
+    "source": "frmExample092.bas",
+    "title": "Liberty: Orders",
+    "note": "Liberty bar chart: oceanic teal columns on mint card, highlight bar with pill marker.",
+    "code": "Public Sub Build092(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Orders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"2025 to 2026\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.55\n\tChart.BarCornerRadius = 7\n\tChart.BarGradient = True\n\tChart.HighlightIndex = 5\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", \"#FF2A6D82\")\n\tChart.AddValues(DS0, Array(38, 52, 46, 70, 64, 82, 58, 74))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2A6D82\", \"#FF2A6D82\", \"#FF2A6D82\", \"#FF2A6D82\", \"#FF2A6D82\", \"#FF94D4D4\", \"#FF2A6D82\", \"#FF2A6D82\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 93,
+    "padded": "093",
+    "source": "frmExample093.bas",
+    "title": "Liberty: Budget",
+    "note": "Liberty horizontal bar chart: 5 oceanic teal shades, corner radius 11, value labels.",
+    "code": "Public Sub Build093(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Budget\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"Share of monthly spend\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 11\n\tChart.BarGradient = True\n\tChart.DrawBarShadow = True\n\tChart.Decimals = 0\n\tChart.AxisSuffix = \"%\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 80\n\tDim ThPal As List = Array(\"#FF2A6D82\", \"#FF76AEAF\", \"#FF88B4BB\", \"#FF94D4D4\", \"#FFCFF8F6\")\n\tChart.Palette = ThPal\n\tChart.SetExtraOffsets(4, 4, 4, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Budget\", \"#FF2A6D82\")\n\tChart.AddValues(DS0, Array(18, 28, 36, 48, 64))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2A6D82\", \"#FF76AEAF\", \"#FF88B4BB\", \"#FF94D4D4\", \"#FFCFF8F6\"))\n\tChart.AddLabels(Array(\"Other\", \"Fun\", \"Travel\", \"Food\", \"Rent\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 94,
+    "padded": "094",
+    "source": "frmExample094.bas",
+    "title": "Liberty: Sessions",
+    "note": "Liberty donut chart: oceanic teal slices, 72% hole, 2-line styled center text.",
+    "code": "Public Sub Build094(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Sessions\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"Last 30 days\"\n\tChart.ShowSubtitle = True\n\tChart.Palette = Array(\"#FF2A6D82\", \"#FF76AEAF\", \"#FF88B4BB\", \"#FF94D4D4\", \"#FFCFF8F6\")\n\tChart.HoleRadius = 72\n\tChart.TransparentCircleRadius = 0\n\tChart.DrawRoundedSlices = True\n\tChart.SliceSpace = 3\n\tChart.DrawEntryLabels = False\n\tChart.DrawValues = False\n\tChart.CenterText = \"44%\"\n\tChart.CenterSubtext = \"Mobile\"\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_RIGHT\n\tChart.LegendFontSize = 12\n\tChart.LegendFormSize = 10\n\tChart.SetExtraOffsets(0, 0, 24, 0)\n\tDim DS0 As Int = Chart.AddDataSet(\"\", 0)\n\tChart.AddValues(DS0, Array(44, 28, 18, 10))\n\tChart.AddLabels(Array(\"Mobile\", \"Web\", \"Desktop\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 95,
+    "padded": "095",
+    "source": "frmExample095.bas",
+    "title": "Liberty: Spend",
+    "note": "Liberty stacked bar chart: oceanic palette stacks with corner radius 6.",
+    "code": "Public Sub Build095(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Spend\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"Stacked, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Tech\", \"Marketing\", \"Operations\")\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tChart.BarWidth = 0.55\n\tChart.PillShape = True\n\tChart.StackGap = 3\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.ValueAngle = -45\n\tDim DS0 As Int = Chart.AddDataSet(\"Spend\", \"#FF2A6D82\")\n\tChart.AddDataSetStack(DS0, Array(30, 20, 12))\n\tChart.AddDataSetStack(DS0, Array(42, 18, 16))\n\tChart.AddDataSetStack(DS0, Array(36, 26, 10))\n\tChart.AddDataSetStack(DS0, Array(50, 22, 20))\n\tChart.AddDataSetStack(DS0, Array(44, 30, 14))\n\tChart.AddDataSetStack(DS0, Array(58, 24, 18))\n\tChart.AddDataSetStack(DS0, Array(40, 20, 22))\n\tChart.AddDataSetStack(DS0, Array(52, 28, 16))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2A6D82\", \"#FF76AEAF\", \"#FF88B4BB\", \"#FF94D4D4\", \"#FFCFF8F6\"))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 96,
+    "padded": "096",
+    "source": "frmExample096.bas",
+    "title": "Liberty: ACME Corp",
+    "note": "Liberty candlestick chart: mint green up and deep teal down candles on mint card.",
+    "code": "Public Sub Build096(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: ACME Corp\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"5 min candles\"\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+2.1%\"\n\tChart.CandleIncreasingColor = \"#FF76AEAF\"\n\tChart.CandleDecreasingColor = \"#FF2A6D82\"\n\tChart.CandleIncreasingFill = True\n\tChart.CandleBarSpace = 0.25\n\tChart.AxisMinimum = 80\n\tChart.AxisMaximum = 160\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"ACME\", 0)\n\tChart.AddDataSetCandle(DS0, 129, 114, 118, 127)\n\tChart.AddDataSetCandle(DS0, 138, 126, 127, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 126)\n\tChart.AddDataSetCandle(DS0, 127, 119, 126, 123)\n\tChart.AddDataSetCandle(DS0, 131, 121, 123, 127)\n\tChart.AddDataSetCandle(DS0, 132, 126, 127, 127)\n\tChart.AddDataSetCandle(DS0, 139, 126, 127, 136)\n\tChart.AddDataSetCandle(DS0, 137, 128, 136, 133)\n\tChart.AddDataSetCandle(DS0, 146, 131, 133, 142)\n\tChart.AddDataSetCandle(DS0, 150, 137, 142, 149)\n\tChart.AddDataSetCandle(DS0, 150, 142, 149, 144)\n\tChart.AddDataSetCandle(DS0, 149, 141, 144, 148)\n\tChart.AddDataSetCandle(DS0, 150, 147, 148, 148)\n\tChart.AddDataSetCandle(DS0, 150, 143, 148, 148)\n\tChart.AddDataSetCandle(DS0, 151, 141, 148, 145)\n\tChart.AddDataSetCandle(DS0, 146, 137, 145, 138)\n\tChart.AddDataSetCandle(DS0, 143, 130, 138, 134)\n\tChart.AddDataSetCandle(DS0, 138, 131, 134, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 127)\n\tChart.AddDataSetCandle(DS0, 137, 122, 127, 134)\n\tChart.AddLabels(Array(\"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\", \"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 97,
+    "padded": "097",
+    "source": "frmExample097.bas",
+    "title": "Liberty: Team profile",
+    "note": "Liberty radar chart: oceanic dual skill polygons on soft mint web, bottom legend.",
+    "code": "Public Sub Build097(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Team profile\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"Skills, 0 to 100\"\n\tChart.ShowSubtitle = True\n\tChart.FillAlpha = 56\n\tChart.LineWidth = 2.5\n\tChart.WebLineWidth = 1\n\tChart.WebColor = \"#5076AEAF\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendFontSize = 11\n\tChart.LegendFormSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Last week\", \"#FF94D4D4\")\n\tChart.AddValues(DS0, Array(50, 85, 40, 90, 80, 45))\n\tDim DS1 As Int = Chart.AddDataSet(\"This week\", \"#FF2A6D82\")\n\tChart.AddValues(DS1, Array(90, 60, 80, 70, 50, 85))\n\tChart.AddLabels(Array(\"Speed\", \"Power\", \"Range\", \"Agility\", \"Stealth\", \"Armor\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 98,
+    "padded": "098",
+    "source": "frmExample098.bas",
+    "title": "Liberty: Growth",
+    "note": "Liberty combo chart: translucent teal bars with deep ocean cubic spline.",
+    "code": "Public Sub Build098(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Growth\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"Bars: users \" & Chr(183) & \" line: revenue\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 4\n\tChart.LineWidth = 3\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Users\", \"#8C2A6D82\")\n\tChart.AddValues(DS0, Array(40, 55, 48, 66, 60, 78, 70, 86, 74, 90, 82, 95))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Revenue\", \"#FF88B4BB\")\n\tChart.AddValues(DS1, Array(30, 42, 38, 50, 52, 60, 58, 66, 64, 72, 70, 80))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 99,
+    "padded": "099",
+    "source": "frmExample099.bas",
+    "title": "Liberty: Deal size",
+    "note": "Liberty bubble chart: oceanic translucent bubbles on mint background.",
+    "code": "Public Sub Build099(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Liberty: Deal size\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyLibertyTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FFCCFBF1\"\n\tChart.BadgeTextColor = \"#FF0F766E\"\n\tChart.Subtitle = \"By probability\"\n\tChart.ShowSubtitle = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Deals\", 0)\n\tChart.AddDataSetBubble(DS0, 0.2, 50, 9)\n\tChart.AddDataSetBubble(DS0, 0.5, 49, 13)\n\tChart.AddDataSetBubble(DS0, 0.6, 41, 8)\n\tChart.AddDataSetBubble(DS0, 0.6, 37, 37)\n\tChart.AddDataSetBubble(DS0, 1.9, 39, 30)\n\tChart.AddDataSetBubble(DS0, 2.3, 28, 10)\n\tChart.AddDataSetBubble(DS0, 2.3, 18, 35)\n\tChart.AddDataSetBubble(DS0, 3.4, 55, 15)\n\tChart.AddDataSetBubble(DS0, 4.1, 41, 31)\n\tChart.AddDataSetBubble(DS0, 4.1, 30, 15)\n\tChart.AddDataSetBubble(DS0, 4.2, 47, 18)\n\tChart.AddDataSetBubble(DS0, 4.6, 67, 30)\n\tChart.AddDataSetBubble(DS0, 4.7, 37, 26)\n\tChart.AddDataSetBubble(DS0, 5.4, 71, 17)\n\tChart.AddDataSetBubble(DS0, 5.8, 74, 24)\n\tChart.AddDataSetBubble(DS0, 5.9, 69, 28)\n\tChart.SetDataSetColors(DS0, Array(\"#962A6D82\", \"#9676AEAF\", \"#9688B4BB\", \"#9694D4D4\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 100,
+    "padded": "100",
+    "source": "frmExample100.bas",
+    "title": "Nightfall Dark: Revenue",
+    "note": "Nightfall Dark line chart: dark slate canvas, teal cubic spline, gradient fill, tooltip on October point.",
+    "code": "Public Sub Build100(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Revenue\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"Monthly, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+9.4%\"\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.LineWidth = 3\n\tChart.DrawCirclesEnabled = False\n\tChart.FillGradient = True\n\tChart.DashedHighlightLine = True\n\tChart.HighlightIndex = 9\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 30\n\tChart.AxisMaximum = 110\n\tChart.LabelCount = 5\n\tChart.SetExtraOffsets(6, 8, 6, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", \"#FF2FB4B6\")\n\tChart.AddValues(DS0, Array(42, 48, 45, 60, 58, 72, 70, 84, 79, 92, 88, 97))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 101,
+    "padded": "101",
+    "source": "frmExample101.bas",
+    "title": "Nightfall Dark: Orders",
+    "note": "Nightfall Dark bar chart: rounded bars on dark canvas, violet highlight bar with pill marker.",
+    "code": "Public Sub Build101(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Orders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"2025 to 2026\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.55\n\tChart.BarCornerRadius = 7\n\tChart.BarGradient = True\n\tChart.HighlightIndex = 5\n\tChart.PillMarkerEnabled = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Orders\", \"#FF2FB4B6\")\n\tChart.AddValues(DS0, Array(38, 52, 46, 70, 64, 82, 58, 74))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF2FB4B6\", \"#FF8B7CF6\", \"#FF2FB4B6\", \"#FF2FB4B6\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 102,
+    "padded": "102",
+    "source": "frmExample102.bas",
+    "title": "Nightfall Dark: Budget",
+    "note": "Nightfall Dark horizontal bar chart: corner radius 11, dark track shadow, percentage value labels.",
+    "code": "Public Sub Build102(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Budget\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BAR\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Value\"\n\tChart.YTitle = \"Category\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"Share of monthly spend\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 11\n\tChart.BarGradient = True\n\tChart.DrawBarShadow = True\n\tChart.Decimals = 0\n\tChart.AxisSuffix = \"%\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 80\n\tChart.ValueTextColor = \"#FFE2E8F0\"\n\tDim ThPal As List = Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\")\n\tChart.Palette = ThPal\n\tChart.SetExtraOffsets(4, 4, 4, 4)\n\tDim DS0 As Int = Chart.AddDataSet(\"Budget\", \"#FF2FB4B6\")\n\tChart.AddValues(DS0, Array(18, 28, 36, 48, 64))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\"))\n\tChart.AddLabels(Array(\"Other\", \"Fun\", \"Travel\", \"Food\", \"Rent\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 103,
+    "padded": "103",
+    "source": "frmExample103.bas",
+    "title": "Nightfall Dark: Sessions",
+    "note": "Nightfall Dark donut chart: 72% hole, rounded slice ends, 2-line center text on dark card.",
+    "code": "Public Sub Build103(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Sessions\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"Last 30 days\"\n\tChart.ShowSubtitle = True\n\tChart.Palette = Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\")\n\tChart.HoleRadius = 72\n\tChart.TransparentCircleRadius = 0\n\tChart.DrawRoundedSlices = True\n\tChart.SliceSpace = 3\n\tChart.DrawEntryLabels = False\n\tChart.DrawValues = False\n\tChart.CenterText = \"44%\"\n\tChart.CenterSubtext = \"Mobile\"\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_RIGHT\n\tChart.LegendFontSize = 12\n\tChart.LegendFormSize = 10\n\tChart.SetExtraOffsets(0, 0, 24, 0)\n\tDim DS0 As Int = Chart.AddDataSet(\"\", 0)\n\tChart.AddValues(DS0, Array(44, 28, 18, 10))\n\tChart.AddLabels(Array(\"Mobile\", \"Web\", \"Desktop\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 104,
+    "padded": "104",
+    "source": "frmExample104.bas",
+    "title": "Nightfall Dark: Spend",
+    "note": "Nightfall Dark stacked bar chart: 8 months across 3 categories with corner radius 6.",
+    "code": "Public Sub Build104(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Spend\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"Stacked, in k\" & Chr(8364)\n\tChart.ShowSubtitle = True\n\tChart.Stacked = True\n\tChart.StackLabels = Array(\"Tech\", \"Marketing\", \"Operations\")\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendPosition = Chart.LEGEND_TOP\n\tChart.BarWidth = 0.55\n\tChart.PillShape = True\n\tChart.StackGap = 3\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tChart.DrawValueAboveBar = False\n\tChart.ValueFontSize = 9\n\tChart.ValueTextColor = \"#FFFFFFFF\"\n\tChart.ValueAngle = -45\n\tDim DS0 As Int = Chart.AddDataSet(\"Spend\", \"#FF2FB4B6\")\n\tChart.AddDataSetStack(DS0, Array(30, 20, 12))\n\tChart.AddDataSetStack(DS0, Array(42, 18, 16))\n\tChart.AddDataSetStack(DS0, Array(36, 26, 10))\n\tChart.AddDataSetStack(DS0, Array(50, 22, 20))\n\tChart.AddDataSetStack(DS0, Array(44, 30, 14))\n\tChart.AddDataSetStack(DS0, Array(58, 24, 18))\n\tChart.AddDataSetStack(DS0, Array(40, 20, 22))\n\tChart.AddDataSetStack(DS0, Array(52, 28, 16))\n\tChart.SetDataSetColors(DS0, Array(\"#FF2FB4B6\", \"#FFF97066\", \"#FFF5B041\", \"#FF8B7CF6\", \"#FF5DD39E\"))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 105,
+    "padded": "105",
+    "source": "frmExample105.bas",
+    "title": "Nightfall Dark: ACME Corp",
+    "note": "Nightfall Dark candlestick chart: green and coral candles on dark slate card.",
+    "code": "Public Sub Build105(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: ACME Corp\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"5 min candles\"\n\tChart.ShowSubtitle = True\n\tChart.BadgeText = \"+2.1%\"\n\tChart.CandleIncreasingColor = \"#FF5DD39E\"\n\tChart.CandleDecreasingColor = \"#FFF97066\"\n\tChart.CandleIncreasingFill = True\n\tChart.CandleBarSpace = 0.25\n\tChart.AxisMinimum = 80\n\tChart.AxisMaximum = 160\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"ACME\", 0)\n\tChart.AddDataSetCandle(DS0, 129, 114, 118, 127)\n\tChart.AddDataSetCandle(DS0, 138, 126, 127, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 126)\n\tChart.AddDataSetCandle(DS0, 127, 119, 126, 123)\n\tChart.AddDataSetCandle(DS0, 131, 121, 123, 127)\n\tChart.AddDataSetCandle(DS0, 132, 126, 127, 127)\n\tChart.AddDataSetCandle(DS0, 139, 126, 127, 136)\n\tChart.AddDataSetCandle(DS0, 137, 128, 136, 133)\n\tChart.AddDataSetCandle(DS0, 146, 131, 133, 142)\n\tChart.AddDataSetCandle(DS0, 150, 137, 142, 149)\n\tChart.AddDataSetCandle(DS0, 150, 142, 149, 144)\n\tChart.AddDataSetCandle(DS0, 149, 141, 144, 148)\n\tChart.AddDataSetCandle(DS0, 150, 147, 148, 148)\n\tChart.AddDataSetCandle(DS0, 150, 143, 148, 148)\n\tChart.AddDataSetCandle(DS0, 151, 141, 148, 145)\n\tChart.AddDataSetCandle(DS0, 146, 137, 145, 138)\n\tChart.AddDataSetCandle(DS0, 143, 130, 138, 134)\n\tChart.AddDataSetCandle(DS0, 138, 131, 134, 133)\n\tChart.AddDataSetCandle(DS0, 135, 123, 133, 127)\n\tChart.AddDataSetCandle(DS0, 137, 122, 127, 134)\n\tChart.AddLabels(Array(\"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\", \"Mon\", \"\", \"Tue\", \"\", \"Wed\", \"\", \"Thu\", \"\", \"Fri\", \"\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 106,
+    "padded": "106",
+    "source": "frmExample106.bas",
+    "title": "Nightfall Dark: Team profile",
+    "note": "Nightfall Dark radar chart: translucent web, dual skill polygons with alpha 56, bottom legend.",
+    "code": "Public Sub Build106(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Team profile\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"Skills, 0 to 100\"\n\tChart.ShowSubtitle = True\n\tChart.FillAlpha = 56\n\tChart.LineWidth = 2.5\n\tChart.WebLineWidth = 1\n\tChart.WebColor = \"#5094A3B8\"\n\tChart.DrawAxisValues = False\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LegendEnabled = Chart.LEGEND_SHOW\n\tChart.LegendFontSize = 11\n\tChart.LegendFormSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Last week\", \"#FF8B7CF6\")\n\tChart.AddValues(DS0, Array(50, 85, 40, 90, 80, 45))\n\tDim DS1 As Int = Chart.AddDataSet(\"This week\", \"#FF2FB4B6\")\n\tChart.AddValues(DS1, Array(90, 60, 80, 70, 50, 85))\n\tChart.AddLabels(Array(\"Speed\", \"Power\", \"Range\", \"Agility\", \"Stealth\", \"Armor\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 107,
+    "padded": "107",
+    "source": "frmExample107.bas",
+    "title": "Nightfall Dark: Growth",
+    "note": "Nightfall Dark combo chart: translucent violet bars and amber cubic spline with hollow dots.",
+    "code": "Public Sub Build107(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Growth\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"Bars: users \" & Chr(183) & \" line: revenue\"\n\tChart.ShowSubtitle = True\n\tChart.BarWidth = 0.5\n\tChart.BarCornerRadius = 4\n\tChart.LineWidth = 3\n\tChart.LineMode = Chart.MODE_CUBIC_BEZIER\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Users\", \"#8C8B7CF6\")\n\tChart.AddValues(DS0, Array(40, 55, 48, 66, 60, 78, 70, 86, 74, 90, 82, 95))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Revenue\", \"#FFF5B041\")\n\tChart.AddValues(DS1, Array(30, 42, 38, 50, 52, 60, 58, 66, 64, 72, 70, 80))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 108,
+    "padded": "108",
+    "source": "frmExample108.bas",
+    "title": "Nightfall Dark: Deal size",
+    "note": "Nightfall Dark bubble chart: 16 deals with translucent palette colors on dark canvas.",
+    "code": "Public Sub Build108(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Nightfall Dark: Deal size\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_BUBBLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.applyNightfallDarkTheme()\n\tChart.TitleBold = True\n\tChart.TitleSize = 17\n\tChart.SubtitleSize = 13\n\tChart.BadgeBackgroundColor = \"#FF1E293B\"\n\tChart.BadgeTextColor = \"#FF2FB4B6\"\n\tChart.Subtitle = \"By probability\"\n\tChart.ShowSubtitle = True\n\tChart.AxisMinimum = 0\n\tChart.AxisMaximum = 100\n\tChart.LabelCount = 5\n\tDim DS0 As Int = Chart.AddDataSet(\"Deals\", 0)\n\tChart.AddDataSetBubble(DS0, 0.2, 50, 9)\n\tChart.AddDataSetBubble(DS0, 0.5, 49, 13)\n\tChart.AddDataSetBubble(DS0, 0.6, 41, 8)\n\tChart.AddDataSetBubble(DS0, 0.6, 37, 37)\n\tChart.AddDataSetBubble(DS0, 1.9, 39, 30)\n\tChart.AddDataSetBubble(DS0, 2.3, 28, 10)\n\tChart.AddDataSetBubble(DS0, 2.3, 18, 35)\n\tChart.AddDataSetBubble(DS0, 3.4, 55, 15)\n\tChart.AddDataSetBubble(DS0, 4.1, 41, 31)\n\tChart.AddDataSetBubble(DS0, 4.1, 30, 15)\n\tChart.AddDataSetBubble(DS0, 4.2, 47, 18)\n\tChart.AddDataSetBubble(DS0, 4.6, 67, 30)\n\tChart.AddDataSetBubble(DS0, 4.7, 37, 26)\n\tChart.AddDataSetBubble(DS0, 5.4, 71, 17)\n\tChart.AddDataSetBubble(DS0, 5.8, 74, 24)\n\tChart.AddDataSetBubble(DS0, 5.9, 69, 28)\n\tChart.SetDataSetColors(DS0, Array(\"#962FB4B6\", \"#96F97066\", \"#96F5B041\", \"#968B7CF6\"))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\", \"Q1\", \"Q2\", \"Q3\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 109,
+    "padded": "109",
+    "source": "frmExample109.bas",
+    "title": "Radial single",
+    "note": "Single full ring with flush butt arc ends, Apex circle-chart style.",
+    "code": "Public Sub Build109(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial single\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.RingLineCap = Chart.RING_CAP_BUTT\n\tChart.RadialDashed = True\n\tChart.CenterText = \"68%\"\n\tChart.CenterSubtext = \"Completion\"\n\tChart.ValueFontSize = 11\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Completion\", 0)\n\tChart.AddValues(DS0, Array(68))\n\tChart.AddLabels(Array(\"Completion\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 110,
+    "padded": "110",
+    "source": "frmExample110.bas",
+    "title": "Radial center image",
+    "note": "Clock bitmap in the hollow via RingCenterImage (64dip), value sits below it, Apex hollow image style.",
+    "code": "Public Sub Build110(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial center image\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.RingCenterImage = \"./assets/clock.png\"\n\tChart.RadialDashed = True\n\tChart.CenterText = \"72%\"\n\tChart.CenterOffsetY = 10\n\tChart.ValueFontSize = 22\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Time on Task\", \"#FF20E647\")\n\tChart.AddValues(DS0, Array(72))\n\tChart.AddLabels(Array(\"Time on Task\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 111,
+    "padded": "111",
+    "source": "frmExample111.bas",
+    "title": "Radial bar labels",
+    "note": "270 degree dial with name and value stacked at top-left via RingEndLabels. ValueFontSize = 16 matches the Apex barLabels fontSize; ValueAlign anchors the block; ValueTextColor overrides the series colors.",
+    "code": "Public Sub Build111(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial bar labels\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.MaxAngle = 270\n\tChart.RadialDashed = True\n\tChart.RotationAngle = 0\n\tChart.RingLineCap = Chart.RING_CAP_BUTT\n\tChart.RingEndLabels = True\n\tChart.ValueFontSize = 16\n\tChart.ValueAlign = Chart.VALUE_ALIGN_RIGHT\n\tDim DS0 As Int = Chart.AddDataSet(\"Email\", \"#FF1AB7EA\")\n\tChart.AddValues(DS0, Array(76))\n\tDim DS1 As Int = Chart.AddDataSet(\"Push\", \"#FF0084FF\")\n\tChart.AddValues(DS1, Array(67))\n\tDim DS2 As Int = Chart.AddDataSet(\"In-App\", \"#FF39539E\")\n\tChart.AddValues(DS2, Array(61))\n\tDim DS3 As Int = Chart.AddDataSet(\"SMS\", \"#FF0077B5\")\n\tChart.AddValues(DS3, Array(90))\n\tChart.AddLabels(Array(\"Email\", \"Push\", \"In-App\", \"SMS\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 112,
+    "padded": "112",
+    "source": "frmExample112.bas",
+    "title": "Radial gauge label",
+    "note": "Single gradient ring with large name and value center text, Apex gauge label style.",
+    "code": "Public Sub Build112(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial gauge label\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.RingGradient = True\n\tChart.RingDashLength = 0\n\tChart.RingDashSpace = 0\n\tChart.CenterText = \"58%\"\n\tChart.CenterSubtext = \"CPU Usage\"\n\tChart.ValueFontSize = 14\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"CPU Usage\", 0)\n\tChart.AddValues(DS0, Array(58))\n\tChart.AddLabels(Array(\"CPU Usage\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 113,
+    "padded": "113",
+    "source": "frmExample113.bas",
+    "title": "Radial single dashed",
+    "note": "Single ring with Apex-default 4/4 dashes. RingWidth sets the dash thickness.",
+    "code": "Public Sub Build113(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial single dashed\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.RingWidth = 14\n\tChart.RadialDashed = True\n\tChart.RingLineCap = Chart.RING_CAP_BUTT\n\tChart.CenterText = \"68%\"\n\tChart.CenterSubtext = \"Completion\"\n\tChart.ValueFontSize = 11\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Completion\", 0)\n\tChart.AddValues(DS0, Array(68))\n\tChart.AddLabels(Array(\"Completion\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 114,
+    "padded": "114",
+    "source": "frmExample114.bas",
+    "title": "Radial dashed gauge",
+    "note": "Apex dashed gauge: 270 degree dial with gap at the bottom via MaxAngle = 270 and RotationAngle = 225, gradient ticks via RingGradient with default 4/4 dashes, value and name center text with ValueTextColor painting the name.",
+    "code": "Public Sub Build114(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial dashed gauge\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.MaxAngle = 270\n\tChart.RadialDashed = True\n\tChart.RingLineCap = Chart.RING_CAP_BUTT\n\tChart.RotationAngle = 225\n\tChart.RingWidth = 30\n\tChart.RingGradient = True\n\tChart.CenterText = \"78%\"\n\tChart.CenterSubtext = \"Battery Health\"\n\tChart.CenterOffsetY = 56\n\tChart.ValueTextColor = \"#FF20E647\"\n\tChart.ValueFontSize = 12\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Battery Health\", \"#FF20E647\")\n\tChart.AddValues(DS0, Array(78))\n\tChart.AddLabels(Array(\"Battery Health\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 115,
+    "padded": "115",
+    "source": "frmExample115.bas",
+    "title": "Radial",
+    "note": "Concentric progress rings, one 0-100 value per series. Tap a ring to select it. RotationAngle and MaxAngle reshape the dial; RingDashLength dashes the arcs.",
+    "code": "Public Sub Build115(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.CenterText = \"74%\"\n\tChart.CenterSubtext = \"Average\"\n\tChart.ValueFontSize = 11\n\tChart.RingDashLength = 0\n\tChart.RingDashSpace = 0\n\tDim DS0 As Int = Chart.AddDataSet(\"North\", 0)\n\tChart.AddValues(DS0, Array(68))\n\tDim DS1 As Int = Chart.AddDataSet(\"South\", 0)\n\tChart.AddValues(DS1, Array(82))\n\tDim DS2 As Int = Chart.AddDataSet(\"East\", 0)\n\tChart.AddValues(DS2, Array(54))\n\tDim DS3 As Int = Chart.AddDataSet(\"West\", 0)\n\tChart.AddValues(DS3, Array(91))\n\tChart.AddLabels(Array(\"North\", \"South\", \"East\", \"West\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 116,
+    "padded": "116",
+    "source": "frmExample116.bas",
+    "title": "Radial semi",
+    "note": "Half dial via MaxAngle = 180 and RotationAngle = 270. Same rings, gauge look.",
+    "code": "Public Sub Build116(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial semi\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.MaxAngle = 180\n\tChart.RingDashLength = 0\n\tChart.RingDashSpace = 0\n\tChart.RingLineCap = Chart.RING_CAP_BUTT\n\tChart.RotationAngle = 270\n\tChart.CenterText = \"76%\"\n\tChart.CenterSubtext = \"Complete\"\n\tChart.ValueFontSize = 11\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Completion\", 0)\n\tChart.AddValues(DS0, Array(76))\n\tChart.AddLabels(Array(\"Completion\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 117,
+    "padded": "117",
+    "source": "frmExample117.bas",
+    "title": "Radial dashed",
+    "note": "RingDashLength and RingDashSpace dash the value arcs. The track stays solid.",
+    "code": "Public Sub Build117(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial dashed\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.CenterText = \"62%\"\n\tChart.RadialDashed = True\n\tChart.CenterSubtext = \"Average\"\n\tChart.ValueFontSize = 11\n\tDim DS0 As Int = Chart.AddDataSet(\"CPU\", 0)\n\tChart.AddValues(DS0, Array(80))\n\tDim DS1 As Int = Chart.AddDataSet(\"Memory\", 0)\n\tChart.AddValues(DS1, Array(60))\n\tDim DS2 As Int = Chart.AddDataSet(\"Disk\", 0)\n\tChart.AddValues(DS2, Array(45))\n\tChart.AddLabels(Array(\"CPU\", \"Memory\", \"Disk\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 118,
+    "padded": "118",
+    "source": "frmExample118.bas",
+    "title": "Radial gradient",
+    "note": "RingGradient = True fades the value arc from its series color to a lighter tint along the sweep.",
+    "code": "Public Sub Build118(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial gradient\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.RingGradient = True\n\tChart.RingDashLength = 0\n\tChart.RingDashSpace = 0\n\tChart.CenterText = \"76%\"\n\tChart.CenterSubtext = \"On-time\"\n\tChart.ValueFontSize = 11\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"On-time\", 0)\n\tChart.AddValues(DS0, Array(76))\n\tChart.AddLabels(Array(\"On-time\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 119,
+    "padded": "119",
+    "source": "frmExample119.bas",
+    "title": "Radial gauge",
+    "note": "A 270 degree dial via MaxAngle = 270 and RotationAngle = 315, gauge style.",
+    "code": "Public Sub Build119(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radial gauge\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.MaxAngle = 270\n\tChart.RingDashLength = 0\n\tChart.RingDashSpace = 0\n\tChart.RingLineCap = Chart.RING_CAP_BUTT\n\tChart.RotationAngle = 315\n\tChart.CenterText = \"78%\"\n\tChart.CenterSubtext = \"Battery\"\n\tChart.ValueFontSize = 11\n\tChart.LegendEnabled = Chart.LEGEND_HIDE\n\tDim DS0 As Int = Chart.AddDataSet(\"Battery\", 0)\n\tChart.AddValues(DS0, Array(78))\n\tChart.AddLabels(Array(\"Battery\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 120,
+    "padded": "120",
+    "source": "frmExample120.bas",
+    "title": "Easing bounce",
+    "note": "AnimationEasing = EASING_EASE_OUT_BOUNCE. The entrance settles with a bounce instead of the default EaseOutCubic.",
+    "code": "Public Sub Build120(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Easing bounce\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.AnimationEasing = Chart.EASING_EASE_OUT_BOUNCE\n\tChart.AnimationDuration = 1200\n\tChart.DrawFilledEnabled = True\n\tChart.FillAlpha = 60\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", 0)\n\tChart.AddValues(DS0, Array(12, 19, 15, 28, 24, 35))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 121,
+    "padded": "121",
+    "source": "frmExample121.bas",
+    "title": "Percent donut",
+    "note": "UsePercentValues = True renders each slice as a share of the total (slices sum to 120, labels show percent).",
+    "code": "Public Sub Build121(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Percent donut\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.UsePercentValues = True\n\tChart.CenterText = \"SHARE\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Share\", 0)\n\tChart.AddValues(DS0, Array(52, 24, 14, 30))\n\tChart.AddLabels(Array(\"Chrome\", \"Safari\", \"Firefox\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 122,
+    "padded": "122",
+    "source": "frmExample122.bas",
+    "title": "Slice leaders",
+    "note": "Values sit at each slice center while entry names ride outside on leader lines: X outside plus Y inside, engine polyline demo style. Wide offsets shrink the pie so labels fit. Values refresh every 5s to show the auto placement live.",
+    "code": "Public Sub Build122(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Slice leaders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_PIE\n\tChart.DrawHoleEnabled = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.EntryLabelColor = \"#FF334155\"\n\tChart.XValuePosition = Chart.VALUE_POS_OUTSIDE\n\tChart.ValueLineColor = \"#FF64748B\"\n\tChart.ValueLinePart1Length = 0.2\n\tChart.ValueFontSize = 11\n\tChart.SetExtraOffsets(32, 8, 32, 8)\n\tDim SliceDS As Int = Chart.addDataSet(\"Share\", 0)\n\tChart.AddValues(SliceDS, Array(52, 24, 14, 10))\n\tChart.AddLabels(Array(\"Chrome\", \"Safari\", \"Firefox\", \"Other\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 123,
+    "padded": "123",
+    "source": "frmExample123.bas",
+    "title": "Bar borders",
+    "note": "BarBorderWidth and BarBorderColor outline every bar.",
+    "code": "Public Sub Build123(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Bar borders\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COLUMN\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.FitBars = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.BarBorderWidth = 2\n\tChart.BarBorderColor = \"#FF0F172A\"\n\tDim DS0 As Int = Chart.AddDataSet(\"2024\", 0)\n\tChart.AddValues(DS0, Array(14, 22, 18, 29))\n\tDim DS1 As Int = Chart.AddDataSet(\"2025\", 0)\n\tChart.AddValues(DS1, Array(19, 26, 24, 35))\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 124,
+    "padded": "124",
+    "source": "frmExample124.bas",
+    "title": "Combo layers",
+    "note": "Combo now takes scatter and candle layers too. DrawOrder controls which layer paints on top.",
+    "code": "Public Sub Build124(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Combo layers\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_COMBO\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.DrawOrder = \"BAR,SCATTER,LINE\"\n\tChart.DrawValues = False\n\tDim DS0 As Int = Chart.AddBarDataSet(\"Orders\", 0)\n\tChart.AddValues(DS0, Array(12, 18, 14, 25, 29))\n\tDim DS1 As Int = Chart.AddLineDataSet(\"Trend\", 0)\n\tChart.AddValues(DS1, Array(10, 13, 17, 19, 24))\n\tDim DS2 As Int = Chart.AddScatterDataSet(\"Checks\", 0)\n\tChart.AddDataSetEntry(DS2, 0, 11)\n\tChart.AddDataSetEntry(DS2, 2, 16)\n\tChart.AddDataSetEntry(DS2, 4, 22)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 125,
+    "padded": "125",
+    "source": "frmExample125.bas",
+    "title": "Axis chrome",
+    "note": "Full axis chrome: grid background, borders, axis line color and width, a red zero line, and headroom via SpaceTop and SpaceBottom.",
+    "code": "Public Sub Build125(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Axis chrome\"\n\tChart.ShowTitle = True\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.DrawGridBackground = True\n\tChart.GridBackgroundColor = \"#FFF8FAFC\"\n\tChart.DrawBorders = True\n\tChart.BorderColor = \"#FF94A3B8\"\n\tChart.BorderWidth = 1.5\n\tChart.AxisLineColor = \"#FF0F172A\"\n\tChart.AxisLineWidth = 2\n\tChart.DrawZeroLine = True\n\tChart.ZeroLineColor = \"#FFEF4444\"\n\tChart.ZeroLineWidth = 2\n\tChart.SpaceTop = 25\n\tChart.SpaceBottom = 25\n\tDim DS0 As Int = Chart.AddDataSet(\"Delta\", 0)\n\tChart.AddValues(DS0, Array(-8, 5, -3, 12, -6, 9))\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 126,
+    "padded": "126",
+    "source": "frmExample126.bas",
+    "title": "Candle style",
+    "note": "CandleShadowColor recolors the wicks independently of the candle bodies.",
+    "code": "Public Sub Build126(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Candle style\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_CANDLE\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.CandleDecreasingColor = \"#FFC62828\"\n\tChart.CandleIncreasingColor = \"#FF2E7D32\"\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.XTitle = \"Period\"\n\tChart.YTitle = \"Value\"\n\tChart.CandleShadowColor = \"#FF0F172A\"\n\tChart.CandleShadowWidth = 2\n\tChart.DrawValues = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Stock\", 0)\n\tDim Cs As List = Array(Array(125, 95, 100, 120), Array(135, 110, 122, 115), Array(118, 90, 114, 95), Array(130, 92, 96, 128), Array(140, 120, 125, 138))\n\tDim i As Int\n\tFor i = 0 To Cs.Size - 1\n\t\tDim C() As Object = Cs.Get(i)\n\t\tChart.AddDataSetCandle(DS0, C(0), C(1), C(2), C(3))\n\tNext\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 127,
+    "padded": "127",
+    "source": "frmExample127.bas",
+    "title": "Radar web",
+    "note": "Independent inner web rings via WebLineWidthInner and WebColorInner, softer fill via WebAlpha, fewer rings via SkipWebLineCount.",
+    "code": "Public Sub Build127(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.Title = \"Radar web\"\n\tChart.ShowTitle = True\n\tChart.ChartType = Chart.CHART_RADAR\n\tChart.DrawValues = False\n\tChart.DrawFilledEnabled = True\n\tChart.LegendEnabled = Chart.LEGEND_AUTO\n\tChart.WebLineWidthInner = 3\n\tChart.WebColorInner = \"#FF2DD4BF\"\n\tChart.WebAlpha = 120\n\tChart.SkipWebLineCount = 1\n\tDim DS0 As Int = Chart.AddDataSet(\"Product A\", 0)\n\tChart.AddValues(DS0, Array(80, 65, 72, 90, 68))\n\tDim DS1 As Int = Chart.AddDataSet(\"Product B\", 0)\n\tChart.AddValues(DS1, Array(62, 88, 55, 72, 86))\n\tChart.AddLabels(Array(\"Speed\", \"Quality\", \"Price\", \"Support\", \"Range\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 128,
+    "padded": "128",
+    "source": "frmChallenge01.bas",
+    "title": "Challenge 1.1: Hello Chart",
+    "note": "Chapter 1 Challenge 1: 7-day steps line chart using AddDataSet, AddLabels, and AddValues.",
+    "code": "Public Sub Build128(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Steps\", 0)\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"))\n\tChart.AddValues(DS0, Array(3200, 4100, 2800, 5500, 6200, 7100, 4800))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 129,
+    "padded": "129",
+    "source": "frmChallenge02.bas",
+    "title": "Challenge 1.2: Theme Swap",
+    "note": "Chapter 1 Challenge 2: Tap Next Theme to cycle all 7 built-in themes.",
+    "code": "Public Sub Build129(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", 0)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.AddValues(DS0, Array(12, 19, 15, 28, 24, 35))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 130,
+    "padded": "130",
+    "source": "frmChallenge03.bas",
+    "title": "Challenge 1.3: Chart Type Picker",
+    "note": "Chapter 1 Challenge 3: Pick a chart type from the spinner to swap the inner chart.",
+    "code": "Public Sub Build130(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", 0)\n\tChart.AddLabels(Array(\"Q1\", \"Q2\", \"Q3\", \"Q4\"))\n\tChart.AddValues(DS0, Array(120, 180, 150, 220))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 131,
+    "padded": "131",
+    "source": "frmChallenge04.bas",
+    "title": "Challenge 2.1: Anatomy Labeler",
+    "note": "Chapter 2 Challenge 1: Title, Subtitle, BadgeText, XTitle, YTitle, Legend, and DrawValues enabled.",
+    "code": "Public Sub Build131(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.ShowTitle = True\n\tChart.Title = \"TITLE ROW \" & Chr(8594) & \" Title\"\n\tChart.ShowSubtitle = True\n\tChart.Subtitle = \"TITLE ROW \" & Chr(8594) & \" Subtitle\"\n\tChart.BadgeText = \"BADGE\"\n\tChart.BadgeBackgroundColor = \"#FFC2410C\"\n\tChart.BadgeTextColor = \"#FFFFFFFF\"\n\tChart.XTitle = \"X AXIS TITLE\"\n\tChart.YTitle = \"Y AXIS TITLE\"\n\tChart.ValueFontSize = 10\n\tDim DS0 As Int = Chart.AddDataSet(\"Revenue\", 0)\n\tDim DS1 As Int = Chart.AddDataSet(\"Expenses\", 0)\n\tChart.AddLabels(Array(\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"))\n\tChart.AddValues(DS0, Array(12, 19, 15, 28, 24, 35))\n\tChart.AddValues(DS1, Array(8, 14, 12, 20, 18, 25))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 132,
+    "padded": "132",
+    "source": "frmChallenge05.bas",
+    "title": "Challenge 2.2: Dual Axis Chart",
+    "note": "Chapter 2 Challenge 2: Temperature on left Y axis and Pressure on right Y axis.",
+    "code": "Public Sub Build132(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.XAxisPosition = Chart.XAXIS_BOTTOM\n\tChart.DrawValues = False\n\tChart.ShowRightAxis = True\n\tChart.YTitle = \"Temperature (\" & Chr(176) & \"C)\"\n\tDim DS0 As Int = Chart.AddDataSet(\"Temperature \" & Chr(176) & \"C\", \"#FFE65100\")\n\tChart.SetDataSetAxis(DS0, \"left\")\n\tChart.AddValues(DS0, Array(21, 23, 27, 26, 22))\n\tDim DS1 As Int = Chart.AddDataSet(\"Pressure hPa\", \"#FF1E88E5\")\n\tChart.SetDataSetAxis(DS1, \"right\")\n\tChart.AddValues(DS1, Array(1012, 1015, 1008, 1010, 1014))\n\tChart.AddLabels(Array(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"))\n\tChart.EndUpdate\nEnd Sub"
+  },
+  {
+    "index": 133,
+    "padded": "133",
+    "source": "frmChallenge06.bas",
+    "title": "Challenge 2.3: Radial Gauge Anatomy",
+    "note": "Chapter 2 Challenge 3: 78% CPU radial gauge with gradient ring, rounded cap, and ring end labels.",
+    "code": "Public Sub Build133(Chart As SDUI5WebChart)\n\tChart.BeginUpdate\n\tChart.ChartType = Chart.CHART_RADIAL\n\tChart.DrawValues = False\n\tChart.RingGradient = True\n\tChart.RingEndLabels = True\n\tChart.MaxAngle = 270\n\tChart.RotationAngle = 315\n\tChart.ValueFontSize = 16\n\tChart.ValueTextColor = \"#FF20E647\"\n\tChart.CenterText = \"CPU\"\n\tChart.CenterSubtext = \"78%\"\n\tChart.CenterOffsetY = -8\n\t'Chart.RingCenterImage = LoadBitmap(File.DirAssets, \"clock.png\") ' Optional\n\tDim DS0 As Int = Chart.AddDataSet(\"CPU\", 0)\n\tChart.AddLabels(Array(\"CPU Usage\"))\n\tChart.AddValues(DS0, Array(78))\n\tChart.EndUpdate\nEnd Sub"
+  }
+]

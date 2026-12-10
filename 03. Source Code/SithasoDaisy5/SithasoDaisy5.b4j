@@ -135,44 +135,45 @@ File217=SithasoNoUISlider.min.css
 File218=SithasoNoUISlider.min.js
 File219=SithasoSlider.min.js
 File22=blank.svg
-File220=sql-browser.min.js
-File221=SVGRenderer.min.js
-File222=sweetalert2.all.min.js
-File223=sweetalert2.min.css
-File224=swiper-bundle.min.css
-File225=swiper-bundle.min.js
-File226=tailwind.min.js
-File227=toastui-chart.min.css
-File228=toastui-chart.min.js
-File229=trash-can-solid.svg
+File220=SithasoWebCharts.min.js
+File221=sql-browser.min.js
+File222=SVGRenderer.min.js
+File223=sweetalert2.all.min.js
+File224=sweetalert2.min.css
+File225=swiper-bundle.min.css
+File226=swiper-bundle.min.js
+File227=tailwind.min.js
+File228=toastui-chart.min.css
+File229=toastui-chart.min.js
 File23=bottom-navigation.min.js
-File230=trash-solid.svg
-File231=trash-solid-full.svg
-File232=treeSpider.bundle.min.js
-File233=treeSpider.css
-File234=trendchart.js
-File235=typography.css
-File236=upload.php
-File237=uploadoptions.php
-File238=upload-solid.svg
-File239=user-solid.svg
+File230=trash-can-solid.svg
+File231=trash-solid.svg
+File232=trash-solid-full.svg
+File233=treeSpider.bundle.min.js
+File234=treeSpider.css
+File235=trendchart.js
+File236=typography.css
+File237=upload.php
+File238=uploadoptions.php
+File239=upload-solid.svg
 File24=camera-solid.svg
-File240=video.svg
-File241=video-solid.svg
-File242=wa-background.png
-File243=webdatarocks.js
-File244=webdatarocks.min.css
-File245=webdatarocks.toolbar.min.js
-File246=webdatarocks-icons.svg
-File247=webdatarocks-icons.ttf
-File248=webdatarocks-icons.woff
-File249=whatsapp.min.css
+File240=user-solid.svg
+File241=video.svg
+File242=video-solid.svg
+File243=wa-background.png
+File244=webdatarocks.js
+File245=webdatarocks.min.css
+File246=webdatarocks.toolbar.min.js
+File247=webdatarocks-icons.svg
+File248=webdatarocks-icons.ttf
+File249=webdatarocks-icons.woff
 File25=casino_hand-webfont.eot
-File250=windows-brands.svg
-File251=wNumb.min.js
-File252=xls.svg
-File253=xlsx.full.min.js
-File254=xmark-solid.svg
+File250=whatsapp.min.css
+File251=windows-brands.svg
+File252=wNumb.min.js
+File253=xls.svg
+File254=xlsx.full.min.js
+File255=xmark-solid.svg
 File26=casino_hand-webfont.svg
 File27=casino_hand-webfont.ttf
 File28=casino_hand-webfont.woff
@@ -392,41 +393,42 @@ FileGroup22=Default Group\IMAGES
 FileGroup220=Default Group\JAVASCRIPT
 FileGroup221=Default Group\JAVASCRIPT
 FileGroup222=Default Group\JAVASCRIPT
-FileGroup223=Default Group\CSS
+FileGroup223=Default Group\JAVASCRIPT
 FileGroup224=Default Group\CSS
-FileGroup225=Default Group\JAVASCRIPT
+FileGroup225=Default Group\CSS
 FileGroup226=Default Group\JAVASCRIPT
-FileGroup227=Default Group\CSS
-FileGroup228=Default Group\JAVASCRIPT
-FileGroup229=Default Group\IMAGES
+FileGroup227=Default Group\JAVASCRIPT
+FileGroup228=Default Group\CSS
+FileGroup229=Default Group\JAVASCRIPT
 FileGroup23=Default Group\JAVASCRIPT
 FileGroup230=Default Group\IMAGES
 FileGroup231=Default Group\IMAGES
-FileGroup232=Default Group\JAVASCRIPT
-FileGroup233=Default Group\CSS
-FileGroup234=Default Group\JAVASCRIPT
-FileGroup235=Default Group\CSS
-FileGroup236=Default Group\PHP
+FileGroup232=Default Group\IMAGES
+FileGroup233=Default Group\JAVASCRIPT
+FileGroup234=Default Group\CSS
+FileGroup235=Default Group\JAVASCRIPT
+FileGroup236=Default Group\CSS
 FileGroup237=Default Group\PHP
-FileGroup238=Default Group\IMAGES
+FileGroup238=Default Group\PHP
 FileGroup239=Default Group\IMAGES
 FileGroup24=Default Group\IMAGES
 FileGroup240=Default Group\IMAGES
 FileGroup241=Default Group\IMAGES
 FileGroup242=Default Group\IMAGES
-FileGroup243=Default Group\JAVASCRIPT
-FileGroup244=Default Group\CSS
-FileGroup245=Default Group\JAVASCRIPT
-FileGroup246=Default Group\Fonts
+FileGroup243=Default Group\IMAGES
+FileGroup244=Default Group\JAVASCRIPT
+FileGroup245=Default Group\CSS
+FileGroup246=Default Group\JAVASCRIPT
 FileGroup247=Default Group\Fonts
 FileGroup248=Default Group\Fonts
-FileGroup249=Default Group\CSS
+FileGroup249=Default Group\Fonts
 FileGroup25=Default Group\Fonts
-FileGroup250=Default Group\IMAGES
-FileGroup251=Default Group\JAVASCRIPT
-FileGroup252=Default Group\IMAGES
-FileGroup253=Default Group\JAVASCRIPT
-FileGroup254=Default Group\IMAGES
+FileGroup250=Default Group\CSS
+FileGroup251=Default Group\IMAGES
+FileGroup252=Default Group\JAVASCRIPT
+FileGroup253=Default Group\IMAGES
+FileGroup254=Default Group\JAVASCRIPT
+FileGroup255=Default Group\IMAGES
 FileGroup26=Default Group\IMAGES
 FileGroup27=Default Group\Fonts
 FileGroup28=Default Group\Fonts
@@ -563,26 +565,27 @@ Module141=SDUI5TreeSpider
 Module142=SDUI5TreeView
 Module143=SDUI5TrendChart
 Module144=SDUI5VideoPlayer
-Module145=SDUI5WhatsApp
-Module146=SDUI5Window
-Module147=SDUI5Wizard
-Module148=|absolute|C:\b4j\shared\SDUIDocxTemplator
-Module149=|absolute|C:\b4j\shared\SDUIExcel
+Module145=SDUI5WebChart
+Module146=SDUI5WhatsApp
+Module147=SDUI5Window
+Module148=SDUI5Wizard
+Module149=|absolute|C:\b4j\shared\SDUIDocxTemplator
 Module15=SDUI5BankCard
-Module150=|absolute|C:\b4j\shared\SDUIFetch
-Module151=SDUIGoogleSheetsAPI
-Module152=|absolute|C:\b4j\shared\SDUIJSONQuery
-Module153=|absolute|C:\b4j\shared\SDUILocalStorage
-Module154=|absolute|C:\b4J\Shared\SDUIMap
-Module155=|absolute|C:\b4j\shared\SDUIMySQLREST
-Module156=|absolute|C:\b4j\shared\SDUIMySQLRESTNative
-Module157=|absolute|C:\b4j\shared\SDUIPocketBase
-Module158=|absolute|C:\b4j\shared\SDUIPouchDB
-Module159=SDUIRestApi
+Module150=|absolute|C:\b4j\shared\SDUIExcel
+Module151=|absolute|C:\b4j\shared\SDUIFetch
+Module152=SDUIGoogleSheetsAPI
+Module153=|absolute|C:\b4j\shared\SDUIJSONQuery
+Module154=|absolute|C:\b4j\shared\SDUILocalStorage
+Module155=|absolute|C:\b4J\Shared\SDUIMap
+Module156=|absolute|C:\b4j\shared\SDUIMySQLREST
+Module157=|absolute|C:\b4j\shared\SDUIMySQLRESTNative
+Module158=|absolute|C:\b4j\shared\SDUIPocketBase
+Module159=|absolute|C:\b4j\shared\SDUIPouchDB
 Module16=SDUI5BarCode
-Module160=|absolute|C:\b4j\shared\SDUISQLiteBrowser
-Module161=SithasoDaisy5
-Module162=|absolute|C:\b4j\shared\UIShared
+Module160=SDUIRestApi
+Module161=|absolute|C:\b4j\shared\SDUISQLiteBrowser
+Module162=SithasoDaisy5
+Module163=|absolute|C:\b4j\shared\UIShared
 Module17=SDUI5BarcodeReader
 Module18=SDUI5BasicLabel
 Module19=SDUI5BottomDrawer
@@ -674,9 +677,9 @@ Module96=SDUI5Panel
 Module97=SDUI5PDFViewer
 Module98=SDUI5Phone
 Module99=SDUI5Pivot
-NumberOfFiles=254
+NumberOfFiles=255
 NumberOfLibraries=3
-NumberOfModules=162
+NumberOfModules=163
 Version=10.7
 @EndOfDesignText@
 #Region Project Attributes 
@@ -684,7 +687,7 @@ Version=10.7
 	#MainFormHeight: 600 
 	#IgnoreWarnings: 16, 10, 14, 15, 12	
 	#LibraryAuthor: Anele Mbanga (Mashy)
-	#LibraryVersion: 58.20
+	#LibraryVersion: 58.30
 	#LibraryName: SithasoDaisy5
 #End Region
 
@@ -696,7 +699,7 @@ Version=10.7
 
 Sub Process_Globals
 	Private BANano As BANano 'ignore
-	Private LibVersion As String = "58.20"
+	Private LibVersion As String = "58.30"
 End Sub
 
 Sub AppStart (Form1 As Form, Args() As String)
@@ -930,6 +933,9 @@ Sub AppStart (Form1 As Form, Args() As String)
 	'UsesFrappeGantt
 	BANano.Header.AddCSSFileForLater("frappe-gantt.min.css")
 	BANano.Header.AddJavascriptFileForLater("frappe-gantt.min.js")
+	
+	'UsesWebCharts
+	BANano.Header.AddJavascriptFileForLater("SithasoWebCharts.min.js")
 	
 	' start the build
 	BANano.BuildAsB4Xlib(LibVersion) 'version

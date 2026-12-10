@@ -5,6 +5,7 @@ Type=Class
 Version=10
 @EndOfDesignText@
 #IgnoreWarnings:12
+#Event: Click (e As BANanoEvent)
 #DesignerProperty: Key: ReadMe, DisplayName: ReadMe, FieldType: String, DefaultValue: Child Item _figure|_image|_figure1|_image1|_content|_title|_actions, Description: Child Item _content|_title|_actions|_figure|_image|_figure1|_image1
 #DesignerProperty: Key: ParentID, DisplayName: ParentID, FieldType: String, DefaultValue: , Description: The ParentID of this component
 #DesignerProperty: Key: Size, DisplayName: Card Size, FieldType: String, DefaultValue: none, Description: Card Size, List: lg|md|none|sm|xl|xs
@@ -478,6 +479,10 @@ Public Sub DesignerCreateView (Target As BANanoElement, Props As Map)
 	Children.Put($"${mName}_title"$, "SDUI5Text")
 	Children.Put($"${mName}_image"$, "SDUI5Image")
 	Children.Put($"${mName}_image1"$, "SDUI5Image")
+	If SubExists(mCallBack, $"${mEventName}_click"$) Then
+		UI.OnEvent(mElement, "click", mCallBack, $"${mEventName}_click"$)
+		UI.AddClass(mElement, "cursor-pointer")
+	End If
 '	setVisible(bVisible)
 End Sub
 

@@ -2297,6 +2297,11 @@ Sub UsesToastChart
 End Sub
 
 'valid
+Sub UsesWebCharts
+	Banano.Await(UI.LoadAssetsOnDemand("WebCharts", Array("SithasoWebCharts.min.js")))
+End Sub
+
+'valid
 Sub UsesPouchDB
 	Banano.Await(UI.LoadAssetsOnDemand("PouchDB", Array("pouchdb.min.js", "pouchdb.find.js")))
 End Sub

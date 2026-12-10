@@ -3852,10 +3852,10 @@ End Sub
 ' PocketBase UPDATE_FORMDATA: multipart update, returns the record id.
 Sub UPDATE_FORMDATA(sID As String) As String
 	Dim rec As Map = BANano.Await(UPDATE_FORM(sID))
-	Dim sid As String = rec.GetDefault(PrimaryKey, "")
-	If sid = "" Then sid = sID
-	If sid <> "" Then LastAffectedID = sid
-	Return sid
+	Dim sID As String = rec.GetDefault(PrimaryKey, "")
+	If sID = "" Then sID = sID
+	If sID <> "" Then LastAffectedID = sID
+	Return sID
 End Sub
 
 ' PocketBase UPDATE_FILE: multipart update of one file field, returns the id.
@@ -3878,10 +3878,10 @@ Sub CREATE_OR_UPDATE_FORM(sID As String) As String
 		Dim bThere As Boolean = BANano.Await(ContainsKey(sID))
 		If bThere Then
 			Dim rec As Map = BANano.Await(UPDATE_FORM(sID))
-			Dim sid As String = rec.GetDefault(PrimaryKey, "")
-			If sid = "" Then sid = sID
-			LastAffectedID = sid
-			Return sid
+			Dim sID As String = rec.GetDefault(PrimaryKey, "")
+			If sID = "" Then sID = sID
+			LastAffectedID = sID
+			Return sID
 		End If
 	End If
 	Dim created As Map = BANano.Await(CREATE_FORM)
